@@ -17,8 +17,9 @@ failure conditions, and adds a self-consistency failure warning mechanism.
 
 The full local evidence is stored in `results/`. Compact, trackable summaries are in
 `report/tables/`, while report-ready plots are in `report/figures/`. Raw datasets,
-model files, per-sample results, and generated predictions are ignored by Git because
-they can be regenerated.
+cached foundation-model weights, per-sample results, and generated predictions are
+ignored by Git because they can be regenerated. The small calibrated detector models
+and selected audit summaries are tracked.
 
 ## Environment
 
@@ -84,6 +85,24 @@ uv run python scripts/run_failure_detector.py data/processed/diode_manifest.csv 
 uv run python scripts/run_failure_detector.py data/processed/cleargrasp_manifest.csv outputs/baseline_cleargrasp/predictions.csv --output results/failure_detector_cleargrasp_scores.csv --map-output outputs/failure_detector_maps
 uv run python scripts/evaluate_failure_detector.py --diode-scores results/failure_detector_diode_scores.csv --diode-metrics results/baseline_diode_metrics.csv --cleargrasp-scores results/failure_detector_cleargrasp_scores.csv --cleargrasp-metrics results/baseline_cleargrasp_metrics.csv --summary results/failure_detector_summary.json --samples results/failure_detector_samples.csv
 ```
+
+## V4 Detector Runtime
+
+The current runtime shares the V3 model weights across three calibrated operating
+profiles. `balanced` is the default and reduces false alarms while preserving most of
+the high-recall behavior:
+
+```powershell
+uv run python scripts/run_failure_detector_v4.py path/to/image-or-directory
+uv run python scripts/run_failure_detector_v4.py path/to/images --operating-profile high_recall
+uv run python scripts/run_failure_detector_v4.py path/to/images --operating-profile low_false_positive --artifact-mode none
+```
+
+On the fixed 249-image audit set, `balanced` reduced false positives from 63 to 53,
+with precision 0.535, recall 0.897, F1 0.670, and accuracy 0.759. The optional
+`low_false_positive` profile reduced false positives to 13, but recall fell to 0.426.
+The profile thresholds are reproducibly generated from validation and development
+samples by `scripts/build_operating_profiles.py`.
 
 Generate report figures and verify the implementation:
 

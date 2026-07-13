@@ -15,18 +15,30 @@ from depth_assignment.dual_detector import combine_routed_detector_scores
 from depth_assignment.improvements import gamma_correct
 from depth_assignment.io import colorize_depth, list_images, load_rgb, save_prediction
 from depth_assignment.model import DepthAnythingRunner
+from depth_assignment.operating_profiles import (
+    apply_operating_profile,
+    load_operating_profile,
+)
 
 DEFAULT_MODEL = "LiheYoung/depth-anything-small-hf"
 DEFAULT_REVISION = "25216a913fa218ccb7d58cce818d52b728b6c1f6"
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(
+    default_profile_config: Path | None = None,
+    default_operating_profile: str = "high_recall",
+    default_output: Path = Path("outputs/failure_detector_v3"),
+    detector_version: str = "V3",
+) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run Depth Anything with the calibrated V3 failure detector."
+        description=(
+            f"Run Depth Anything with the calibrated {detector_version} "
+            "failure detector."
+        )
     )
     parser.add_argument("input", type=Path, help="An image or directory of images.")
     parser.add_argument(
-        "--output", type=Path, default=Path("outputs/failure_detector_v3")
+        "--output", type=Path, default=default_output
     )
     parser.add_argument(
         "--instability-model",
@@ -48,6 +60,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-fp16", action="store_true")
     parser.add_argument("--seed", type=int, default=20260713)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--profile-config", type=Path, default=default_profile_config)
+    parser.add_argument("--operating-profile", default=default_operating_profile)
     parser.add_argument(
         "--artifact-mode",
         choices=["full", "arrays", "none"],
@@ -87,13 +101,34 @@ def relative_output_path(input_path: Path, image_path: Path) -> Path:
     return image_path.resolve().relative_to(input_path.resolve())
 
 
-def main() -> int:
-    args = parse_args()
+def main(
+    default_profile_config: Path | None = None,
+    default_operating_profile: str = "high_recall",
+    default_output: Path = Path("outputs/failure_detector_v3"),
+    detector_version: str = "V3",
+) -> int:
+    args = parse_args(
+        default_profile_config,
+        default_operating_profile,
+        default_output,
+        detector_version,
+    )
     instability = CalibratedFailureDetector.load(args.instability_model)
     scene = CalibratedFailureDetector.load(args.scene_model)
     transparent_error = CalibratedFailureDetector.load(
         args.transparent_error_model
     )
+    if args.profile_config is not None:
+        thresholds = load_operating_profile(
+            args.profile_config, args.operating_profile
+        )
+        instability, scene, transparent_error = apply_operating_profile(
+            instability, scene, transparent_error, thresholds
+        )
+    elif args.operating_profile != "high_recall":
+        raise ValueError(
+            "--profile-config is required for non-default operating profiles"
+        )
     runner = DepthAnythingRunner(
         DEFAULT_MODEL,
         DEFAULT_REVISION,
@@ -194,6 +229,7 @@ def main() -> int:
                 {
                     "image_path": image_path.as_posix(),
                     "status": "ok",
+                    "operating_profile": args.operating_profile,
                     "failure_probability": failure_probability,
                     "flagged": failure_probability >= 0.5,
                     "reason": detector_reason(
@@ -239,6 +275,7 @@ def main() -> int:
     successful = output[output["status"] == "ok"]
     summary = {
         "images": int(len(output)),
+        "operating_profile": args.operating_profile,
         "failures": failures,
         "flagged": int(successful["flagged"].sum()) if len(successful) else 0,
         "mean_total_seconds": (

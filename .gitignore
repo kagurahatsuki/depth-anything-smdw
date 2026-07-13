@@ -27,3 +27,4 @@ report/*.out
 !results/failure_detector_v3_calibration_summary.json
 !results/failure_detector_v3_routed_audit_summary.json
 !results/failure_detector_v1_vs_v3_audit_comparison.json
+!results/failure_detector_v3_vs_v4_audit_comparison.json
