@@ -157,3 +157,16 @@ def select_threshold_with_recall(
         eligible,
         key=lambda item: (item[1]["f1"], item[1]["precision"], item[0]),
     )
+
+
+def stabilize_threshold_between_scores(
+    scores: np.ndarray,
+    threshold: float,
+) -> float:
+    values = np.asarray(scores, dtype=np.float64)
+    values = np.unique(values[np.isfinite(values)])
+    lower = values[values < threshold]
+    upper = values[values >= threshold]
+    if len(lower) == 0 or len(upper) == 0:
+        return float(threshold)
+    return float(lower[-1] + (upper[0] - lower[-1]) / 2.0)

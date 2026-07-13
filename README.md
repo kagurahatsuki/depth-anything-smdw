@@ -104,6 +104,26 @@ with precision 0.535, recall 0.897, F1 0.670, and accuracy 0.759. The optional
 The profile thresholds are reproducibly generated from validation and development
 samples by `scripts/build_operating_profiles.py`.
 
+## V5 Recall-Preserving Runtime
+
+V5 combines gamma consistency with a strongly regularized scene-semantic score,
+uses a local token-statistics model for transparent scenes, and permits a gamma
+rescue only for high-confidence indoor scenes. The rescue threshold is constrained
+to an 8% false-positive budget on known-good calibration samples.
+
+```powershell
+uv run python scripts/run_failure_detector_v5.py path/to/image-or-directory
+uv run python scripts/run_failure_detector_v5.py path/to/images --artifact-mode none
+uv run python scripts/evaluate_failure_detector_v5.py
+```
+
+On the fixed 249-image audit set, V5 detected 65 of 68 high-error samples and
+produced 60 false positives: precision 0.520, recall 0.956, F1 0.674, and accuracy
+0.747. Relative to V3 high recall, this is one additional detected failure and three
+fewer false positives. The remaining weakness is DIODE indoor coverage, where only
+one of three high-error audit samples was detected; the aggregate gain comes mainly
+from DIODE outdoor and ClearGrasp samples.
+
 Generate report figures and verify the implementation:
 
 ```powershell

@@ -19,6 +19,7 @@ from depth_assignment.operating_profiles import (
     apply_operating_profile,
     load_operating_profile,
 )
+from depth_assignment.v5_detector import V5FailureDetector
 
 DEFAULT_MODEL = "LiheYoung/depth-anything-small-hf"
 DEFAULT_REVISION = "25216a913fa218ccb7d58cce818d52b728b6c1f6"
@@ -29,6 +30,7 @@ def parse_args(
     default_operating_profile: str = "high_recall",
     default_output: Path = Path("outputs/failure_detector_v3"),
     detector_version: str = "V3",
+    default_v5_config: Path | None = None,
 ) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -61,6 +63,7 @@ def parse_args(
     parser.add_argument("--seed", type=int, default=20260713)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--profile-config", type=Path, default=default_profile_config)
+    parser.add_argument("--v5-config", type=Path, default=default_v5_config)
     parser.add_argument("--operating-profile", default=default_operating_profile)
     parser.add_argument(
         "--artifact-mode",
@@ -106,29 +109,39 @@ def main(
     default_operating_profile: str = "high_recall",
     default_output: Path = Path("outputs/failure_detector_v3"),
     detector_version: str = "V3",
+    default_v5_config: Path | None = None,
 ) -> int:
     args = parse_args(
         default_profile_config,
         default_operating_profile,
         default_output,
         detector_version,
+        default_v5_config,
     )
-    instability = CalibratedFailureDetector.load(args.instability_model)
-    scene = CalibratedFailureDetector.load(args.scene_model)
-    transparent_error = CalibratedFailureDetector.load(
-        args.transparent_error_model
+    if args.profile_config is not None and args.v5_config is not None:
+        raise ValueError("--profile-config and --v5-config are mutually exclusive")
+    v5_detector = (
+        V5FailureDetector.load(args.v5_config)
+        if args.v5_config is not None
+        else None
     )
-    if args.profile_config is not None:
-        thresholds = load_operating_profile(
-            args.profile_config, args.operating_profile
+    if v5_detector is None:
+        instability = CalibratedFailureDetector.load(args.instability_model)
+        scene = CalibratedFailureDetector.load(args.scene_model)
+        transparent_error = CalibratedFailureDetector.load(
+            args.transparent_error_model
         )
-        instability, scene, transparent_error = apply_operating_profile(
-            instability, scene, transparent_error, thresholds
-        )
-    elif args.operating_profile != "high_recall":
-        raise ValueError(
-            "--profile-config is required for non-default operating profiles"
-        )
+        if args.profile_config is not None:
+            thresholds = load_operating_profile(
+                args.profile_config, args.operating_profile
+            )
+            instability, scene, transparent_error = apply_operating_profile(
+                instability, scene, transparent_error, thresholds
+            )
+        elif args.operating_profile != "high_recall":
+            raise ValueError(
+                "--profile-config is required for non-default operating profiles"
+            )
     runner = DepthAnythingRunner(
         DEFAULT_MODEL,
         DEFAULT_REVISION,
@@ -150,7 +163,10 @@ def main(
         started = time.perf_counter()
         try:
             image = load_rgb(image_path)
-            baseline = runner.predict_with_embedding(image)
+            baseline = runner.predict_with_embedding(
+                image,
+                include_token_features=v5_detector is not None,
+            )
             gamma_image = Image.fromarray(
                 gamma_correct(np.asarray(image), gamma=0.85)
             )
@@ -165,25 +181,57 @@ def main(
             feature_seconds = time.perf_counter() - feature_started
             feature_frame = pd.DataFrame([features])
             scene_frame = scene_feature_frame(baseline.scene_embedding)
-            instability_probability = float(
-                instability.predict_proba(feature_frame)[0]
-            )
-            transparent_scene_probability = float(
-                scene.predict_proba(scene_frame)[0]
-            )
-            transparent_error_probability = float(
-                transparent_error.predict_proba(scene_frame)[0]
-            )
-            failure_probability = float(
-                combine_routed_detector_scores(
-                    np.array([instability_probability]),
-                    instability.threshold,
-                    np.array([transparent_scene_probability]),
-                    scene.threshold,
-                    np.array([transparent_error_probability]),
-                    transparent_error.threshold,
-                )[0]
-            )
+            if v5_detector is not None:
+                if baseline.token_features is None:
+                    raise RuntimeError("V5 token features were not produced")
+                v5_scores = v5_detector.predict(
+                    feature_frame,
+                    scene_frame,
+                    pd.DataFrame([baseline.token_features]),
+                )
+                gamma_probability = v5_scores.gamma
+                instability_probability = v5_scores.instability
+                indoor_scene_probability = v5_scores.indoor_scene
+                transparent_scene_probability = v5_scores.transparent_scene
+                transparent_error_probability = v5_scores.transparent_error
+                failure_probability = v5_scores.failure
+                reason = v5_scores.reason
+            else:
+                instability_probability = float(
+                    instability.predict_proba(feature_frame)[0]
+                )
+                gamma_probability = instability_probability
+                indoor_scene_probability = float("nan")
+                transparent_scene_probability = float(
+                    scene.predict_proba(scene_frame)[0]
+                )
+                transparent_error_probability = float(
+                    transparent_error.predict_proba(scene_frame)[0]
+                )
+                failure_probability = float(
+                    combine_routed_detector_scores(
+                        np.array([instability_probability]),
+                        instability.threshold,
+                        np.array([transparent_scene_probability]),
+                        scene.threshold,
+                        np.array([transparent_error_probability]),
+                        transparent_error.threshold,
+                    )[0]
+                )
+                instability_flagged = (
+                    instability_probability >= instability.threshold
+                )
+                transparent_scene_flagged = (
+                    transparent_scene_probability >= scene.threshold
+                )
+                transparent_error_flagged = (
+                    transparent_error_probability >= transparent_error.threshold
+                )
+                reason = detector_reason(
+                    instability_flagged,
+                    transparent_scene_flagged,
+                    transparent_error_flagged,
+                )
             compute_seconds = time.perf_counter() - started
 
             relative_path = relative_output_path(args.input, image_path)
@@ -218,13 +266,6 @@ def main(
                 np.save(risk_raw_path, risk_map)
                 paths["raw_path"] = depth_path.as_posix()
 
-            instability_flagged = instability_probability >= instability.threshold
-            transparent_scene = (
-                transparent_scene_probability >= scene.threshold
-            )
-            transparent_error_flagged = (
-                transparent_error_probability >= transparent_error.threshold
-            )
             rows.append(
                 {
                     "image_path": image_path.as_posix(),
@@ -232,12 +273,10 @@ def main(
                     "operating_profile": args.operating_profile,
                     "failure_probability": failure_probability,
                     "flagged": failure_probability >= 0.5,
-                    "reason": detector_reason(
-                        instability_flagged,
-                        transparent_scene,
-                        transparent_error_flagged,
-                    ),
+                    "reason": reason,
+                    "gamma_probability": gamma_probability,
                     "instability_probability": instability_probability,
+                    "indoor_scene_probability": indoor_scene_probability,
                     "transparent_scene_probability": transparent_scene_probability,
                     "transparent_error_probability": transparent_error_probability,
                     "depth_path": paths.get("raw_path", ""),
@@ -276,6 +315,7 @@ def main(
     summary = {
         "images": int(len(output)),
         "operating_profile": args.operating_profile,
+        "processing_failures": failures,
         "failures": failures,
         "flagged": int(successful["flagged"].sum()) if len(successful) else 0,
         "mean_total_seconds": (

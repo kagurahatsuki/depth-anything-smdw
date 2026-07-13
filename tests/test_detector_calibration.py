@@ -8,6 +8,7 @@ import pandas as pd
 from depth_assignment.detector_calibration import (
     CalibratedFailureDetector,
     select_threshold_with_recall,
+    stabilize_threshold_between_scores,
     train_weighted_logistic_detector,
 )
 from depth_assignment.failure_detector import average_precision
@@ -38,6 +39,13 @@ def test_threshold_selection_respects_recall_target() -> None:
     threshold, metrics = select_threshold_with_recall(labels, scores, target_recall=1.0)
     assert threshold <= 0.6
     assert metrics["recall"] == 1.0
+
+
+def test_stabilize_threshold_uses_adjacent_score_midpoint() -> None:
+    scores = np.array([0.1, 0.4, 0.8])
+    stabilized = stabilize_threshold_between_scores(scores, 0.4)
+    assert stabilized == 0.25
+    np.testing.assert_array_equal(scores >= stabilized, scores >= 0.4)
 
 
 def test_average_precision_is_one_for_perfect_ranking() -> None:

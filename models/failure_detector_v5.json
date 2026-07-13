@@ -1,0 +1,120 @@
+{
+  "version": 5,
+  "architecture": "semantic_instability_with_guarded_gamma_rescue_and_local_transparent_error",
+  "routing": "exclusive_by_transparent_scene_with_indoor_rescue",
+  "models": {
+    "gamma": "models\\failure_detector_v3_instability_final.json",
+    "diode_semantic": "models\\failure_detector_v5_diode_semantic.json",
+    "indoor_scene": "models\\failure_detector_v5_indoor_scene.json",
+    "transparent_scene": "models\\failure_detector_v3_transparent_scene_final.json",
+    "transparent_error": "models\\failure_detector_v5_transparent_error.json"
+  },
+  "instability_blend": {
+    "first_weight": 0.15,
+    "first_mean": -0.01195851585121839,
+    "first_scale": 0.1831144365671497,
+    "second_mean": -0.003208343537148368,
+    "second_scale": 0.0028406579653073457
+  },
+  "thresholds": {
+    "instability": 0.7503688522407392,
+    "indoor_scene": 0.7610434025853268,
+    "gamma_rescue": 0.6016353969420519,
+    "scene": 0.9982860657220536,
+    "transparent_error": 0.32605438791986585
+  },
+  "raw_selected_thresholds": {
+    "instability": 0.7549193986733346,
+    "indoor_scene": 0.8079433890260846,
+    "transparent_error": 0.34443871249972174
+  },
+  "threshold_stabilization": "midpoint_between_adjacent_calibration_scores",
+  "feature_spec": {
+    "diode_semantic": "scene_embedding",
+    "indoor_scene": "scene_embedding",
+    "transparent_error": [
+      "scene_embedding",
+      "token_max",
+      "token_std"
+    ]
+  },
+  "selection": {
+    "min_recall": 0.95,
+    "min_subgroup_recall": 0.7,
+    "rescue_false_positive_rate_budget": 0.08
+  },
+  "branch_metrics": {
+    "validation": {
+      "diode_auc": 0.9443850267379679,
+      "diode_average_precision": 0.8646115985338566,
+      "indoor_scene_auc": 1.0,
+      "cleargrasp_auc": 0.7307060755336617,
+      "cleargrasp_average_precision": 0.7273006401619049
+    },
+    "development": {
+      "diode_auc": 0.9375,
+      "diode_average_precision": 0.4694444444444444,
+      "indoor_scene_auc": 0.9965277777777778,
+      "cleargrasp_auc": 0.7272727272727273,
+      "cleargrasp_average_precision": 0.8094759940913787
+    }
+  },
+  "indoor_scene_calibration": {
+    "samples": 120.0,
+    "high_error_samples": 53.0,
+    "true_positive": 53.0,
+    "false_positive": 2.0,
+    "false_negative": 0.0,
+    "true_negative": 65.0,
+    "precision": 0.9636363636363636,
+    "recall": 1.0,
+    "f1": 0.9814814814814815,
+    "false_positive_rate": 0.029850746268656716,
+    "accuracy": 0.9833333333333333
+  },
+  "rescue_calibration": {
+    "known_good_samples": 55.0,
+    "false_alarms": 4.0,
+    "false_positive_rate": 0.07272727272727272,
+    "false_positive_rate_budget": 0.08
+  },
+  "calibration_before_threshold_stabilization": {
+    "samples": 194.0,
+    "high_error_samples": 63.0,
+    "true_positive": 60.0,
+    "false_positive": 39.0,
+    "false_negative": 3.0,
+    "true_negative": 92.0,
+    "precision": 0.6060606060606061,
+    "recall": 0.9523809523809523,
+    "f1": 0.7407407407407407,
+    "false_positive_rate": 0.29770992366412213,
+    "accuracy": 0.7835051546391752
+  },
+  "calibration_without_rescue": {
+    "samples": 194.0,
+    "high_error_samples": 63.0,
+    "true_positive": 60.0,
+    "false_positive": 39.0,
+    "false_negative": 3.0,
+    "true_negative": 92.0,
+    "precision": 0.6060606060606061,
+    "recall": 0.9523809523809523,
+    "f1": 0.7407407407407407,
+    "false_positive_rate": 0.29770992366412213,
+    "accuracy": 0.7835051546391752
+  },
+  "calibration": {
+    "samples": 194.0,
+    "high_error_samples": 63.0,
+    "true_positive": 60.0,
+    "false_positive": 43.0,
+    "false_negative": 3.0,
+    "true_negative": 88.0,
+    "precision": 0.5825242718446602,
+    "recall": 0.9523809523809523,
+    "f1": 0.7228915662650602,
+    "false_positive_rate": 0.3282442748091603,
+    "accuracy": 0.7628865979381443
+  }
+}

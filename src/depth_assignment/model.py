@@ -10,6 +10,8 @@ import torch.nn.functional as functional
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
+from depth_assignment.token_features import PATCH_SIZE, token_statistics
+
 
 @dataclass(frozen=True)
 class Prediction:
@@ -31,6 +33,7 @@ class PredictionWithEmbedding:
     scene_embedding: np.ndarray
     elapsed_seconds: float
     peak_vram_mb: float
+    token_features: dict[str, float] | None = None
 
 
 def resolve_device(requested: str) -> torch.device:
@@ -133,7 +136,12 @@ class DepthAnythingRunner:
         depths = [depth.float().cpu().numpy() for depth in resized]
         return BatchPrediction(depths, elapsed, peak_vram_mb)
 
-    def predict_with_embedding(self, image: Image.Image) -> PredictionWithEmbedding:
+    def predict_with_embedding(
+        self,
+        image: Image.Image,
+        *,
+        include_token_features: bool = False,
+    ) -> PredictionWithEmbedding:
         width, height = image.size
         inputs = self.processor(images=image, return_tensors="pt")
         pixel_values = inputs["pixel_values"].to(device=self.device, dtype=self.dtype)
@@ -157,6 +165,15 @@ class DepthAnythingRunner:
             hidden = output.hidden_states[-1][0].float()
             embedding = torch.cat([hidden[0], hidden[1:].mean(dim=0)])
             embedding = embedding / embedding.norm().clamp_min(1e-8)
+            tokens = (
+                token_statistics(
+                    hidden,
+                    pixel_values.shape[-2] // PATCH_SIZE,
+                    pixel_values.shape[-1] // PATCH_SIZE,
+                )
+                if include_token_features
+                else None
+            )
 
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
@@ -169,4 +186,5 @@ class DepthAnythingRunner:
             scene_embedding=embedding.cpu().numpy(),
             elapsed_seconds=elapsed,
             peak_vram_mb=peak_vram_mb,
+            token_features=tokens,
         )
