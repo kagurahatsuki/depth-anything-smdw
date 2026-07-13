@@ -1,0 +1,329 @@
+{
+  "v1_threshold": 0.031060501232803,
+  "v3_threshold": 0.5,
+  "ordinal_threshold": 0.8,
+  "groups": {
+    "combined": {
+      "v1": {
+        "samples": 249.0,
+        "high_error_samples": 68.0,
+        "flagged_samples": 44.0,
+        "true_positive": 17.0,
+        "false_positive": 27.0,
+        "false_negative": 51.0,
+        "true_negative": 154.0,
+        "auc": 0.5257556061098473,
+        "average_precision": 0.33332519826746554,
+        "precision": 0.38636363636363635,
+        "recall": 0.25,
+        "f1": 0.30357142857142855,
+        "accuracy": 0.6867469879518072
+      },
+      "v3": {
+        "samples": 249.0,
+        "high_error_samples": 68.0,
+        "flagged_samples": 127.0,
+        "true_positive": 64.0,
+        "false_positive": 63.0,
+        "false_negative": 4.0,
+        "true_negative": 118.0,
+        "auc": 0.8551348716282093,
+        "average_precision": 0.5972822084038436,
+        "precision": 0.5039370078740157,
+        "recall": 0.9411764705882353,
+        "f1": 0.6564102564102564,
+        "accuracy": 0.7309236947791165
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.32937926551836205,
+        "average_precision": 0.26395701013637807,
+        "precision": 0.11757337151037939,
+        "recall": 0.6911764705882353,
+        "f1": 0.35283882783882786,
+        "accuracy": 0.04417670682730923
+      },
+      "paired": {
+        "failures_recovered_by_v3": 48.0,
+        "failures_lost_by_v3": 1.0,
+        "false_alarms_removed_by_v3": 17.0,
+        "false_alarms_added_by_v3": 53.0
+      }
+    },
+    "dataset_cleargrasp": {
+      "v1": {
+        "samples": 89.0,
+        "high_error_samples": 47.0,
+        "flagged_samples": 0.0,
+        "true_positive": 0.0,
+        "false_positive": 0.0,
+        "false_negative": 47.0,
+        "true_negative": 42.0,
+        "auc": 0.488855116514691,
+        "average_precision": 0.5222910143837743,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.47191011235955055
+      },
+      "v3": {
+        "samples": 89.0,
+        "high_error_samples": 47.0,
+        "flagged_samples": 82.0,
+        "true_positive": 45.0,
+        "false_positive": 37.0,
+        "false_negative": 2.0,
+        "true_negative": 5.0,
+        "auc": 0.5932117527862208,
+        "average_precision": 0.610233289153833,
+        "precision": 0.5487804878048781,
+        "recall": 0.9574468085106383,
+        "f1": 0.6976744186046512,
+        "accuracy": 0.5617977528089888
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.10435663627152986,
+        "average_precision": 0.08794227477005867,
+        "precision": 0.5487804878048781,
+        "recall": 0.9574468085106383,
+        "f1": 0.6976744186046512,
+        "accuracy": 0.08988764044943826
+      },
+      "paired": {
+        "failures_recovered_by_v3": 45.0,
+        "failures_lost_by_v3": 0.0,
+        "false_alarms_removed_by_v3": 0.0,
+        "false_alarms_added_by_v3": 37.0
+      }
+    },
+    "dataset_diode": {
+      "v1": {
+        "samples": 160.0,
+        "high_error_samples": 21.0,
+        "flagged_samples": 44.0,
+        "true_positive": 17.0,
+        "false_positive": 27.0,
+        "false_negative": 4.0,
+        "true_negative": 112.0,
+        "auc": 0.8643371017471737,
+        "average_precision": 0.4542465940007611,
+        "precision": 0.38636363636363635,
+        "recall": 0.8095238095238095,
+        "f1": 0.523076923076923,
+        "accuracy": 0.80625
+      },
+      "v3": {
+        "samples": 160.0,
+        "high_error_samples": 21.0,
+        "flagged_samples": 45.0,
+        "true_positive": 19.0,
+        "false_positive": 26.0,
+        "false_negative": 2.0,
+        "true_negative": 113.0,
+        "auc": 0.9434737923946557,
+        "average_precision": 0.7392746382861014,
+        "precision": 0.4222222222222222,
+        "recall": 0.9047619047619048,
+        "f1": 0.5757575757575758,
+        "accuracy": 0.825
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.07913669064748197,
+        "average_precision": 0.2850280442853403,
+        "precision": 0.03585858585858587,
+        "recall": 0.09523809523809523,
+        "f1": 0.052680652680652806,
+        "accuracy": 0.018749999999999933
+      },
+      "paired": {
+        "failures_recovered_by_v3": 3.0,
+        "failures_lost_by_v3": 1.0,
+        "false_alarms_removed_by_v3": 17.0,
+        "false_alarms_added_by_v3": 16.0
+      }
+    },
+    "domain_cleargrasp_d415": {
+      "v1": {
+        "samples": 78.0,
+        "high_error_samples": 43.0,
+        "flagged_samples": 0.0,
+        "true_positive": 0.0,
+        "false_positive": 0.0,
+        "false_negative": 43.0,
+        "true_negative": 35.0,
+        "auc": 0.5362126245847176,
+        "average_precision": 0.5631867550507504,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.44871794871794873
+      },
+      "v3": {
+        "samples": 78.0,
+        "high_error_samples": 43.0,
+        "flagged_samples": 73.0,
+        "true_positive": 41.0,
+        "false_positive": 32.0,
+        "false_negative": 2.0,
+        "true_negative": 3.0,
+        "auc": 0.5561461794019934,
+        "average_precision": 0.6082590824672669,
+        "precision": 0.5616438356164384,
+        "recall": 0.9534883720930233,
+        "f1": 0.7068965517241379,
+        "accuracy": 0.5641025641025641
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.019933554817275767,
+        "average_precision": 0.045072327416516456,
+        "precision": 0.5616438356164384,
+        "recall": 0.9534883720930233,
+        "f1": 0.7068965517241379,
+        "accuracy": 0.11538461538461536
+      },
+      "paired": {
+        "failures_recovered_by_v3": 41.0,
+        "failures_lost_by_v3": 0.0,
+        "false_alarms_removed_by_v3": 0.0,
+        "false_alarms_added_by_v3": 32.0
+      }
+    },
+    "domain_cleargrasp_d435": {
+      "v1": {
+        "samples": 11.0,
+        "high_error_samples": 4.0,
+        "flagged_samples": 0.0,
+        "true_positive": 0.0,
+        "false_positive": 0.0,
+        "false_negative": 4.0,
+        "true_negative": 7.0,
+        "auc": 0.42857142857142855,
+        "average_precision": 0.5242424242424242,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6363636363636364
+      },
+      "v3": {
+        "samples": 11.0,
+        "high_error_samples": 4.0,
+        "flagged_samples": 9.0,
+        "true_positive": 4.0,
+        "false_positive": 5.0,
+        "false_negative": 0.0,
+        "true_negative": 2.0,
+        "auc": 0.7857142857142857,
+        "average_precision": 0.7986111111111112,
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "f1": 0.6153846153846153,
+        "accuracy": 0.5454545454545454
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.35714285714285715,
+        "average_precision": 0.274368686868687,
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "f1": 0.6153846153846153,
+        "accuracy": -0.09090909090909094
+      },
+      "paired": {
+        "failures_recovered_by_v3": 4.0,
+        "failures_lost_by_v3": 0.0,
+        "false_alarms_removed_by_v3": 0.0,
+        "false_alarms_added_by_v3": 5.0
+      }
+    },
+    "domain_diode_indoors": {
+      "v1": {
+        "samples": 80.0,
+        "high_error_samples": 3.0,
+        "flagged_samples": 19.0,
+        "true_positive": 2.0,
+        "false_positive": 17.0,
+        "false_negative": 1.0,
+        "true_negative": 60.0,
+        "auc": 0.8614718614718615,
+        "average_precision": 0.4511494252873563,
+        "precision": 0.10526315789473684,
+        "recall": 0.6666666666666666,
+        "f1": 0.18181818181818182,
+        "accuracy": 0.775
+      },
+      "v3": {
+        "samples": 80.0,
+        "high_error_samples": 3.0,
+        "flagged_samples": 17.0,
+        "true_positive": 2.0,
+        "false_positive": 15.0,
+        "false_negative": 1.0,
+        "true_negative": 62.0,
+        "auc": 0.8787878787878788,
+        "average_precision": 0.20502645502645503,
+        "precision": 0.11764705882352941,
+        "recall": 0.6666666666666666,
+        "f1": 0.2,
+        "accuracy": 0.8
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.017316017316017285,
+        "average_precision": -0.24612297026090127,
+        "precision": 0.012383900928792574,
+        "recall": 0.0,
+        "f1": 0.018181818181818188,
+        "accuracy": 0.025000000000000022
+      },
+      "paired": {
+        "failures_recovered_by_v3": 1.0,
+        "failures_lost_by_v3": 1.0,
+        "false_alarms_removed_by_v3": 11.0,
+        "false_alarms_added_by_v3": 9.0
+      }
+    },
+    "domain_diode_outdoor": {
+      "v1": {
+        "samples": 80.0,
+        "high_error_samples": 18.0,
+        "flagged_samples": 25.0,
+        "true_positive": 15.0,
+        "false_positive": 10.0,
+        "false_negative": 3.0,
+        "true_negative": 52.0,
+        "auc": 0.8817204301075269,
+        "average_precision": 0.5900145092968638,
+        "precision": 0.6,
+        "recall": 0.8333333333333334,
+        "f1": 0.6976744186046512,
+        "accuracy": 0.8375
+      },
+      "v3": {
+        "samples": 80.0,
+        "high_error_samples": 18.0,
+        "flagged_samples": 28.0,
+        "true_positive": 17.0,
+        "false_positive": 11.0,
+        "false_negative": 1.0,
+        "true_negative": 51.0,
+        "auc": 0.9551971326164874,
+        "average_precision": 0.8685814602481269,
+        "precision": 0.6071428571428571,
+        "recall": 0.9444444444444444,
+        "f1": 0.7391304347826088,
+        "accuracy": 0.85
+      },
+      "delta_v3_minus_v1": {
+        "auc": 0.07347670250896055,
+        "average_precision": 0.27856695095126305,
+        "precision": 0.0071428571428571175,
+        "recall": 0.11111111111111105,
+        "f1": 0.04145601617795758,
+        "accuracy": 0.012499999999999956
+      },
+      "paired": {
+        "failures_recovered_by_v3": 2.0,
+        "failures_lost_by_v3": 0.0,
+        "false_alarms_removed_by_v3": 6.0,
+        "false_alarms_added_by_v3": 7.0
+      }
+    }
+  }
+}

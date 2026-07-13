@@ -1,0 +1,49 @@
+[project]
+name = "depth-anything-assignment"
+version = "0.1.0"
+description = "Reproducible failure analysis and robust inference experiments for Depth Anything."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "opencv-python>=4.9,<5",
+  "pandas>=2.2,<3",
+  "pillow>=10,<12",
+  "psutil>=5.9,<8",
+  "pyyaml>=6,<7",
+  "scipy>=1.12,<2",
+  "torch==2.7.0",
+  "torchvision==0.22.0",
+  "tqdm>=4.66,<5",
+  "transformers>=4.39,<5",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.9,<1",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.setuptools.packages.find]
+where = ["src"]

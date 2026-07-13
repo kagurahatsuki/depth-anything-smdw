@@ -1,0 +1,85 @@
+{
+  "version": 3,
+  "architecture": "instability_or_scene_and_transparent_error",
+  "ordinal_threshold": 0.8,
+  "instability_threshold": 0.5262803679637712,
+  "scene_threshold": 0.9982860657220536,
+  "transparent_error_threshold": 0.133820068198856,
+  "scene_detection": {
+    "auc": 1.0,
+    "average_precision": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "diode_instability_branch": {
+    "auc": 0.9434737923946557,
+    "average_precision": 0.7392746382861014,
+    "precision": 0.4222222222222222,
+    "recall": 0.9047619047619048,
+    "f1": 0.5757575757575758,
+    "accuracy": 0.825
+  },
+  "cleargrasp_transparent_error_branch": {
+    "auc": 0.6347517730496454,
+    "average_precision": 0.625932646117421,
+    "precision": 0.5487804878048781,
+    "recall": 0.9574468085106383,
+    "f1": 0.6976744186046512,
+    "accuracy": 0.5617977528089888
+  },
+  "mean_baseline_seconds": 0.04357839076514221,
+  "mean_transform_seconds": 0.060971630123784225,
+  "mean_embedding_seconds": 0.02662304417841715,
+  "test": {
+    "combined": {
+      "samples": 249.0,
+      "high_error_samples": 68.0,
+      "flagged_samples": 127.0,
+      "true_positive": 64.0,
+      "false_positive": 63.0,
+      "false_negative": 4.0,
+      "true_negative": 118.0,
+      "auc": 0.8551348716282093,
+      "average_precision": 0.5972822084038436,
+      "risk_error_spearman": 0.6766630392537895,
+      "precision": 0.5039370078740157,
+      "recall": 0.9411764705882353,
+      "f1": 0.6564102564102564,
+      "accuracy": 0.7309236947791165
+    },
+    "dataset_cleargrasp": {
+      "samples": 89.0,
+      "high_error_samples": 47.0,
+      "flagged_samples": 82.0,
+      "true_positive": 45.0,
+      "false_positive": 37.0,
+      "false_negative": 2.0,
+      "true_negative": 5.0,
+      "auc": 0.5932117527862208,
+      "average_precision": 0.610233289153833,
+      "risk_error_spearman": 0.2481273408239701,
+      "precision": 0.5487804878048781,
+      "recall": 0.9574468085106383,
+      "f1": 0.6976744186046512,
+      "accuracy": 0.5617977528089888
+    },
+    "dataset_diode": {
+      "samples": 160.0,
+      "high_error_samples": 21.0,
+      "flagged_samples": 45.0,
+      "true_positive": 19.0,
+      "false_positive": 26.0,
+      "false_negative": 2.0,
+      "true_negative": 113.0,
+      "auc": 0.9434737923946557,
+      "average_precision": 0.7392746382861014,
+      "risk_error_spearman": 0.5160758232743466,
+      "precision": 0.4222222222222222,
+      "recall": 0.9047619047619048,
+      "f1": 0.5757575757575758,
+      "accuracy": 0.825
+    }
+  }
+}

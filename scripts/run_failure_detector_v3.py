@@ -1,0 +1,262 @@
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from PIL import Image
+
+from depth_assignment.detector_calibration import CalibratedFailureDetector
+from depth_assignment.detector_features import extract_compact_detector_features
+from depth_assignment.dual_detector import combine_routed_detector_scores
+from depth_assignment.improvements import gamma_correct
+from depth_assignment.io import colorize_depth, list_images, load_rgb, save_prediction
+from depth_assignment.model import DepthAnythingRunner
+
+DEFAULT_MODEL = "LiheYoung/depth-anything-small-hf"
+DEFAULT_REVISION = "25216a913fa218ccb7d58cce818d52b728b6c1f6"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run Depth Anything with the calibrated V3 failure detector."
+    )
+    parser.add_argument("input", type=Path, help="An image or directory of images.")
+    parser.add_argument(
+        "--output", type=Path, default=Path("outputs/failure_detector_v3")
+    )
+    parser.add_argument(
+        "--instability-model",
+        type=Path,
+        default=Path("models/failure_detector_v3_instability_final.json"),
+    )
+    parser.add_argument(
+        "--scene-model",
+        type=Path,
+        default=Path("models/failure_detector_v3_transparent_scene_final.json"),
+    )
+    parser.add_argument(
+        "--transparent-error-model",
+        type=Path,
+        default=Path("models/failure_detector_v3_transparent_error_final.json"),
+    )
+    parser.add_argument("--cache-dir", type=Path, default=Path(".cache/huggingface"))
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--no-fp16", action="store_true")
+    parser.add_argument("--seed", type=int, default=20260713)
+    parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--artifact-mode",
+        choices=["full", "arrays", "none"],
+        default="full",
+        help="Save visualizations, NumPy arrays only, or scores only.",
+    )
+    return parser.parse_args()
+
+
+def scene_feature_frame(embedding: np.ndarray) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {
+                f"feature_scene_{index:03d}": float(value)
+                for index, value in enumerate(embedding)
+            }
+        ]
+    )
+
+
+def detector_reason(
+    instability_flagged: bool,
+    transparent_scene: bool,
+    transparent_error: bool,
+) -> str:
+    reasons = []
+    if instability_flagged:
+        reasons.append("gamma_instability")
+    if transparent_scene and transparent_error:
+        reasons.append("transparent_scene_error")
+    return "+".join(reasons) if reasons else "none"
+
+
+def relative_output_path(input_path: Path, image_path: Path) -> Path:
+    if input_path.is_file():
+        return Path(image_path.name)
+    return image_path.resolve().relative_to(input_path.resolve())
+
+
+def main() -> int:
+    args = parse_args()
+    instability = CalibratedFailureDetector.load(args.instability_model)
+    scene = CalibratedFailureDetector.load(args.scene_model)
+    transparent_error = CalibratedFailureDetector.load(
+        args.transparent_error_model
+    )
+    runner = DepthAnythingRunner(
+        DEFAULT_MODEL,
+        DEFAULT_REVISION,
+        args.cache_dir,
+        device=args.device,
+        use_fp16=not args.no_fp16,
+        local_files_only=True,
+    )
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    image_paths = list_images(args.input)
+    if args.limit is not None:
+        if args.limit < 1:
+            raise ValueError("--limit must be at least 1")
+        image_paths = image_paths[: args.limit]
+
+    rows: list[dict[str, object]] = []
+    for index, image_path in enumerate(image_paths):
+        started = time.perf_counter()
+        try:
+            image = load_rgb(image_path)
+            baseline = runner.predict_with_embedding(image)
+            gamma_image = Image.fromarray(
+                gamma_correct(np.asarray(image), gamma=0.85)
+            )
+            gamma_prediction = runner.predict(gamma_image)
+
+            feature_started = time.perf_counter()
+            features, risk_map = extract_compact_detector_features(
+                baseline.relative_depth,
+                {"gamma": gamma_prediction.relative_depth},
+                seed=args.seed + index * 10,
+            )
+            feature_seconds = time.perf_counter() - feature_started
+            feature_frame = pd.DataFrame([features])
+            scene_frame = scene_feature_frame(baseline.scene_embedding)
+            instability_probability = float(
+                instability.predict_proba(feature_frame)[0]
+            )
+            transparent_scene_probability = float(
+                scene.predict_proba(scene_frame)[0]
+            )
+            transparent_error_probability = float(
+                transparent_error.predict_proba(scene_frame)[0]
+            )
+            failure_probability = float(
+                combine_routed_detector_scores(
+                    np.array([instability_probability]),
+                    instability.threshold,
+                    np.array([transparent_scene_probability]),
+                    scene.threshold,
+                    np.array([transparent_error_probability]),
+                    transparent_error.threshold,
+                )[0]
+            )
+            compute_seconds = time.perf_counter() - started
+
+            relative_path = relative_output_path(args.input, image_path)
+            artifact_stem = args.output / relative_path.with_suffix("")
+            artifact_stem.parent.mkdir(parents=True, exist_ok=True)
+            paths: dict[str, str] = {}
+            risk_raw_path: Path | None = None
+            risk_color_path: Path | None = None
+            if args.artifact_mode == "full":
+                paths = save_prediction(
+                    args.output,
+                    relative_path,
+                    image,
+                    baseline.relative_depth,
+                )
+                risk_raw_path = artifact_stem.with_name(
+                    f"{artifact_stem.name}_risk.npy"
+                )
+                risk_color_path = artifact_stem.with_name(
+                    f"{artifact_stem.name}_risk.png"
+                )
+                np.save(risk_raw_path, risk_map)
+                Image.fromarray(colorize_depth(risk_map)).save(risk_color_path)
+            elif args.artifact_mode == "arrays":
+                depth_path = artifact_stem.with_name(
+                    f"{artifact_stem.name}_depth.npy"
+                )
+                risk_raw_path = artifact_stem.with_name(
+                    f"{artifact_stem.name}_risk.npy"
+                )
+                np.save(depth_path, baseline.relative_depth)
+                np.save(risk_raw_path, risk_map)
+                paths["raw_path"] = depth_path.as_posix()
+
+            instability_flagged = instability_probability >= instability.threshold
+            transparent_scene = (
+                transparent_scene_probability >= scene.threshold
+            )
+            transparent_error_flagged = (
+                transparent_error_probability >= transparent_error.threshold
+            )
+            rows.append(
+                {
+                    "image_path": image_path.as_posix(),
+                    "status": "ok",
+                    "failure_probability": failure_probability,
+                    "flagged": failure_probability >= 0.5,
+                    "reason": detector_reason(
+                        instability_flagged,
+                        transparent_scene,
+                        transparent_error_flagged,
+                    ),
+                    "instability_probability": instability_probability,
+                    "transparent_scene_probability": transparent_scene_probability,
+                    "transparent_error_probability": transparent_error_probability,
+                    "depth_path": paths.get("raw_path", ""),
+                    "depth_color_path": paths.get("color_path", ""),
+                    "comparison_path": paths.get("comparison_path", ""),
+                    "risk_map_path": (
+                        risk_raw_path.as_posix() if risk_raw_path else ""
+                    ),
+                    "risk_color_path": (
+                        risk_color_path.as_posix() if risk_color_path else ""
+                    ),
+                    "baseline_embedding_seconds": baseline.elapsed_seconds,
+                    "gamma_seconds": gamma_prediction.elapsed_seconds,
+                    "feature_seconds": feature_seconds,
+                    "compute_seconds": compute_seconds,
+                    "total_seconds": time.perf_counter() - started,
+                    "peak_vram_mb": max(
+                        baseline.peak_vram_mb, gamma_prediction.peak_vram_mb
+                    ),
+                }
+            )
+        except Exception as error:
+            rows.append(
+                {
+                    "image_path": image_path.as_posix(),
+                    "status": "error",
+                    "error": f"{type(error).__name__}: {error}",
+                    "total_seconds": time.perf_counter() - started,
+                }
+            )
+
+    output = pd.DataFrame(rows)
+    output.to_csv(args.output / "detections.csv", index=False)
+    failures = int((output["status"] != "ok").sum())
+    successful = output[output["status"] == "ok"]
+    summary = {
+        "images": int(len(output)),
+        "failures": failures,
+        "flagged": int(successful["flagged"].sum()) if len(successful) else 0,
+        "mean_total_seconds": (
+            float(successful["total_seconds"].mean()) if len(successful) else None
+        ),
+        "mean_compute_seconds": (
+            float(successful["compute_seconds"].mean()) if len(successful) else None
+        ),
+        "max_peak_vram_mb": (
+            float(successful["peak_vram_mb"].max()) if len(successful) else None
+        ),
+    }
+    (args.output / "summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

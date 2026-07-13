@@ -1,0 +1,28 @@
+project:
+  seed: 20260713
+  output_dir: outputs
+  result_dir: results
+
+model:
+  id: LiheYoung/depth-anything-small-hf
+  revision: 25216a913fa218ccb7d58cce818d52b728b6c1f6
+  device: auto
+  use_fp16: true
+
+data:
+  diode_manifest: data/processed/diode_manifest.csv
+  cleargrasp_manifest: data/processed/cleargrasp_manifest.csv
+  dev_count: 12
+  test_count: 48
+
+degradation:
+  low_light_gamma: [1.8, 2.4]
+  gaussian_noise_sigma: [12.0, 25.0]
+  gaussian_blur_kernel: [7, 13]
+
+improvement:
+  gamma_candidates: [0.55, 0.7, 0.85]
+  clahe_clip_limits: [1.5, 2.0, 3.0]
+  use_flip_tta: true
+  bilateral_diameter: 5
+
