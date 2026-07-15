@@ -1,0 +1,219 @@
+{
+  "version": 6,
+  "status": "pass",
+  "checks_passed": 24,
+  "checks": [
+    {
+      "name": "required_files_exist",
+      "passed": true,
+      "details": {
+        "manifest": true,
+        "v1_predictions": true,
+        "v2_predictions": true,
+        "v1_metrics": true,
+        "v2_metrics": true,
+        "features": true,
+        "samples": true,
+        "summary": true,
+        "model": true,
+        "config": true
+      }
+    },
+    {
+      "name": "manifest_samples",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "manifest_unique_samples",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "strict_group_count",
+      "passed": true,
+      "details": {
+        "cleargrasp": 3,
+        "diode": 20
+      }
+    },
+    {
+      "name": "v1_prediction_coverage",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "v1_model_is_pinned",
+      "passed": true,
+      "details": {
+        "model_id": [
+          "LiheYoung/depth-anything-small-hf"
+        ],
+        "revision": [
+          "25216a913fa218ccb7d58cce818d52b728b6c1f6"
+        ]
+      }
+    },
+    {
+      "name": "v2_prediction_coverage",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "v2_model_is_pinned",
+      "passed": true,
+      "details": {
+        "model_id": [
+          "depth-anything/Depth-Anything-V2-Small-hf"
+        ],
+        "revision": [
+          "5426e4f0f36572d16453bbda7a8389317b1bef99"
+        ]
+      }
+    },
+    {
+      "name": "prediction_arrays",
+      "passed": true,
+      "details": {
+        "arrays_checked": 2114,
+        "numeric_values_checked": 1647212544,
+        "dtypes": {
+          "v1/float32": 1057,
+          "v2/float16": 1057
+        }
+      }
+    },
+    {
+      "name": "feature_coverage",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "feature_values_finite",
+      "passed": true,
+      "details": {
+        "feature_count": 150
+      }
+    },
+    {
+      "name": "feature_names_have_no_metadata_leakage",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "feature_model_revisions",
+      "passed": true,
+      "details": {
+        "secondary": [
+          "5426e4f0f36572d16453bbda7a8389317b1bef99"
+        ],
+        "gradient": [
+          "25216a913fa218ccb7d58cce818d52b728b6c1f6"
+        ]
+      }
+    },
+    {
+      "name": "v1_metric_integrity",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "v2_metric_integrity",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "high_error_count",
+      "passed": true,
+      "details": 296
+    },
+    {
+      "name": "outer_predictions_cover_once",
+      "passed": true,
+      "details": 1057
+    },
+    {
+      "name": "each_group_has_one_outer_fold",
+      "passed": true,
+      "details": {
+        "cleargrasp": 3,
+        "diode": 5
+      }
+    },
+    {
+      "name": "diode_threshold_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "samples": 771.0,
+        "positive_samples": 118.0,
+        "true_positive": 113.0,
+        "false_positive": 207.0,
+        "false_negative": 5.0,
+        "true_negative": 446.0,
+        "precision": 0.353125,
+        "recall": 0.9576271186440678,
+        "f1": 0.5159817351598174,
+        "false_positive_rate": 0.3169984686064318,
+        "accuracy": 0.7250324254215305
+      }
+    },
+    {
+      "name": "diode_ranking_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "roc_auc": 0.9182651127780518,
+        "average_precision": 0.6593754178755655
+      }
+    },
+    {
+      "name": "cleargrasp_threshold_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "samples": 286.0,
+        "positive_samples": 178.0,
+        "true_positive": 172.0,
+        "false_positive": 101.0,
+        "false_negative": 6.0,
+        "true_negative": 7.0,
+        "precision": 0.63003663003663,
+        "recall": 0.9662921348314607,
+        "f1": 0.7627494456762749,
+        "false_positive_rate": 0.9351851851851852,
+        "accuracy": 0.6258741258741258
+      }
+    },
+    {
+      "name": "cleargrasp_ranking_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "roc_auc": 0.5102476071577196,
+        "average_precision": 0.6131940644006969
+      }
+    },
+    {
+      "name": "saved_model_matches_config",
+      "passed": true,
+      "details": {
+        "features": 84,
+        "threshold": 0.31975583740326274
+      }
+    },
+    {
+      "name": "no_false_independent_test_claim",
+      "passed": true,
+      "details": "development_only_nested_group_cross_validation"
+    }
+  ],
+  "hashes": {
+    "manifest": "a859ee9684f3e79ab052ac09eb4ac4a99f0384995b38d8c4b3727d800b3da5a0",
+    "v1_predictions": "3fc868250ec77135d309bf6bcd9bb21542b6a4420b1a0db54f29fcbba7f00118",
+    "v2_predictions": "443772e2f784bb8d4c6db4edb49e95ffbef702e27bbc10742505196e3e4b30c9",
+    "v1_metrics": "c842676e943930c3e3a55b102510db75516cf95b20e2ad669b0bb19920e4fff7",
+    "v2_metrics": "cc660ac683443a552f4310be7f41a0fc5863158bd517d330ce3857c92be23ef9",
+    "features": "13cb37ff4be43bceb5600033c7b07aad93852b188e59c90ae110f47dd05a5038",
+    "samples": "ccb01140ad3e1bdee7ecaddaa879a555f00d9df10820deb01a2df1fa5d23284d",
+    "summary": "8d9eb194ea2cdd7b621cc7c934cf4b472c7f09f74b1d9e09a0bd201477c190d1",
+    "model": "c02fa5a46c5cb8d2d8f60a0ab171a1fef1cb9fa63145fc71bce0230f476c0bb0",
+    "config": "2e825c874e631726865ee1ea619ead77b483ae0851e43a7495b643ffc94f3eda"
+  }
+}

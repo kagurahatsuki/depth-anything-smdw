@@ -124,6 +124,30 @@ fewer false positives. The remaining weakness is DIODE indoor coverage, where on
 one of three high-error audit samples was detected; the aggregate gain comes mainly
 from DIODE outdoor and ClearGrasp samples.
 
+## V6 Cross-Version Runtime
+
+V6 adds output disagreement against the pinned Depth Anything V2 Small revision
+`5426e4f0f36572d16453bbda7a8389317b1bef99` and evaluates detector variants with
+nested, scan-disjoint group cross-validation. Transparent scenes are routed to V2;
+ordinary scenes retain a V1 failure warning, with V2 fallback available explicitly.
+
+```powershell
+uv run python scripts/cache_model.py --model depth-anything/Depth-Anything-V2-Small-hf --revision 5426e4f0f36572d16453bbda7a8389317b1bef99
+uv run python scripts/run_failure_detector_v6.py path/to/image-or-directory
+uv run python scripts/run_failure_detector_v6.py path/to/images --artifact-mode none
+uv run python scripts/run_failure_detector_v6.py path/to/images --fallback-on-ordinary-failure
+```
+
+On DIODE, the strict outer-fold estimate for `all_tta_v2` is 0.918 ROC AUC,
+0.659 average precision, 95.8% recall, and 31.7% false-positive rate. On the complete
+ClearGrasp development set, V2 reduces V1 high-error images from 178 to 52. These are
+development results, not an independent final-test claim. Rebuild and audit with:
+
+```powershell
+uv run python scripts/train_failure_detector_v6.py
+uv run python scripts/audit_v6_results.py
+```
+
 Generate report figures and verify the implementation:
 
 ```powershell

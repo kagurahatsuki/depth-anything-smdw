@@ -12,6 +12,7 @@ data/processed/
 outputs/
 results/*.csv
 results/*.json
+results/v6_*/
 report/report.pdf
 report/preview/
 report/*.aux
@@ -29,3 +30,7 @@ report/*.out
 !results/failure_detector_v1_vs_v3_audit_comparison.json
 !results/failure_detector_v3_vs_v4_audit_comparison.json
 !results/failure_detector_v3_v4_v5_audit_comparison.json
+!results/v6_integrity_audit.json
+!results/v6_all_r95/
+results/v6_all_r95/*
+!results/v6_all_r95/v6_ablation_summary.json

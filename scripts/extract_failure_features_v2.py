@@ -59,6 +59,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/huggingface"))
     parser.add_argument("--seed", type=int, default=20260713)
     parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--checkpoint-every", type=int, default=25)
     parser.add_argument(
         "--transform",
         action="append",
@@ -68,9 +71,16 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def write_checkpoint(rows: list[dict[str, object]], destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(destination, index=False)
+
+
 def main() -> int:
     args = parse_args()
     transform_names = sorted(set(args.transform or ["gamma"]))
+    transform_spec = "+".join(transform_names)
+    extraction_mode = "extended" if args.extended else "compact"
     manifest = pd.read_csv(args.manifest)
     baseline = pd.read_csv(args.baseline_predictions)
     baseline = baseline[baseline["status"] == "ok"]
@@ -83,6 +93,39 @@ def main() -> int:
     )
     if len(rows) != len(manifest):
         raise RuntimeError(f"Matched {len(rows)} of {len(manifest)} manifest rows")
+    if args.limit is not None:
+        rows = rows.head(args.limit)
+
+    output_rows: list[dict[str, object]] = []
+    completed_keys: set[tuple[str, str, str]] = set()
+    if args.resume and args.output.is_file():
+        existing = pd.read_csv(args.output)
+        if "transform_spec" not in existing or "extraction_mode" not in existing:
+            raise RuntimeError("Existing feature checkpoint predates resumable metadata")
+        specs = set(existing["transform_spec"].dropna().astype(str))
+        modes = set(existing["extraction_mode"].dropna().astype(str))
+        if specs - {transform_spec} or modes - {extraction_mode}:
+            raise RuntimeError(
+                f"Feature checkpoint configuration mismatch: transforms={specs} modes={modes}"
+            )
+        existing = existing[existing["status"] == "ok"].copy()
+        output_rows = existing.to_dict("records")
+        completed_keys = {
+            (str(row["sample_id"]), str(row["dataset"]), str(row["condition"]))
+            for row in output_rows
+        }
+        rows = rows[
+            ~rows.apply(
+                lambda row: (
+                    str(row["sample_id"]),
+                    str(row["dataset"]),
+                    str(row["condition"]),
+                )
+                in completed_keys,
+                axis=1,
+            )
+        ]
+        print(f"resumed={len(output_rows)} remaining={len(rows)}", flush=True)
 
     runner = DepthAnythingRunner(
         DEFAULT_MODEL,
@@ -92,7 +135,7 @@ def main() -> int:
         use_fp16=True,
         local_files_only=True,
     )
-    output_rows: list[dict[str, object]] = []
+    processed = 0
     for index, row in rows.iterrows():
         try:
             image = load_rgb(Path(row["image_path"]))
@@ -119,8 +162,10 @@ def main() -> int:
                 {
                     **row.to_dict(),
                     "status": "ok",
+                    "transform_spec": transform_spec,
+                    "extraction_mode": extraction_mode,
                     "detector_elapsed_seconds": elapsed,
-                    "feature_elapsed_seconds": feature_elapsed,
+                    "postprocess_elapsed_seconds": feature_elapsed,
                     "risk_map_path": map_path,
                     **features,
                 }
@@ -130,9 +175,15 @@ def main() -> int:
                 {
                     **row.to_dict(),
                     "status": "error",
+                    "transform_spec": transform_spec,
+                    "extraction_mode": extraction_mode,
                     "error": f"{type(error).__name__}: {error}",
                 }
             )
+        processed += 1
+        if processed % args.checkpoint_every == 0:
+            write_checkpoint(output_rows, args.output)
+            print(f"processed={processed}/{len(rows)} checkpoint={args.output}", flush=True)
 
     output = pd.DataFrame(output_rows)
     args.output.parent.mkdir(parents=True, exist_ok=True)
