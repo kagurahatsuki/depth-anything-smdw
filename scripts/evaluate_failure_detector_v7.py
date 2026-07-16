@@ -23,6 +23,7 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
     v2 = prefixed_columns(frame, "v2")
     gradient = prefixed_columns(frame, "gradient")
     dpt = prefixed_columns(frame, "dpt")
+    scene = prefixed_columns(frame, "scene")
     variants = {
         "all_tta_v2": sorted(structure + tta + v2),
         "v2_only": sorted(structure + v2),
@@ -36,6 +37,8 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
         variants["all_tta_v2_dpt"] = sorted(structure + tta + v2 + dpt)
     if gradient and dpt:
         variants["all_sources_dpt"] = sorted(structure + tta + v2 + gradient + dpt)
+    if dpt and scene:
+        variants["all_tta_v2_dpt_scene"] = sorted(structure + tta + v2 + dpt + scene)
     return variants
 
 
@@ -79,10 +82,25 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("results/detector_v6_baseline_metrics.csv"),
     )
+    parser.add_argument(
+        "--scene-embeddings",
+        type=Path,
+        help="Optional V1 scene embeddings, reduced inside each training fold.",
+    )
     parser.add_argument("--family", action="append")
     parser.add_argument("--variant", action="append")
     parser.add_argument("--target-recall", type=float, default=0.95)
     parser.add_argument("--min-group-recall", type=float)
+    parser.add_argument(
+        "--selection-objective",
+        choices=("average_precision", "fpr_at_target_recall"),
+        default="average_precision",
+    )
+    parser.add_argument(
+        "--threshold-strategy",
+        choices=("recall_constraint", "positive_quantile_interpolation"),
+        default="recall_constraint",
+    )
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -94,6 +112,19 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     frame = load_frame(args.features, args.metrics)
+    if args.scene_embeddings is not None:
+        scenes = pd.read_csv(args.scene_embeddings, low_memory=False)
+        scene_columns = prefixed_columns(scenes, "scene")
+        if not scene_columns:
+            raise ValueError("Scene embedding table contains no feature_scene_ columns")
+        before = len(frame)
+        frame = frame.merge(
+            scenes[["sample_id", *scene_columns]],
+            on="sample_id",
+            validate="one_to_one",
+        )
+        if len(frame) != before:
+            raise RuntimeError("Scene embeddings do not cover every V7 sample")
     diode = frame[frame["dataset"] == "diode"].reset_index(drop=True)
     variants = feature_variants(diode)
     selected_variants = args.variant or ["all_tta_v2"]
@@ -111,6 +142,8 @@ def main() -> None:
                 family=family,
                 target_recall=args.target_recall,
                 min_group_recall=args.min_group_recall,
+                selection_objective=args.selection_objective,
+                threshold_strategy=args.threshold_strategy,
             )
             key = f"{family}/{variant}"
             results[key] = {"summary": evaluation.summary, "folds": evaluation.folds}

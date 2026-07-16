@@ -23,7 +23,7 @@ class NonlinearFailureDetector:
     def predict_proba(self, frame: pd.DataFrame) -> np.ndarray:
         missing = sorted(set(self.feature_names) - set(frame))
         if missing:
-            raise ValueError(f"Missing V7 detector features: {missing}")
+            raise ValueError(f"Missing nonlinear detector features: {missing}")
         raw = raw_estimator_scores(self.estimator, frame.loc[:, self.feature_names])
         scores, _, _ = normalize_scores(raw, self.score_mean, self.score_scale)
         return scores
@@ -48,7 +48,7 @@ class NonlinearFailureDetector:
     def load(cls, path: Path) -> NonlinearFailureDetector:
         payload = joblib.load(path)
         if payload.get("format_version") != 1:
-            raise ValueError("Unsupported V7 detector artifact format")
+            raise ValueError("Unsupported nonlinear detector artifact format")
         return cls(
             feature_names=tuple(payload["feature_names"]),
             estimator=payload["estimator"],

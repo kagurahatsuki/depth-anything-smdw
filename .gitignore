@@ -40,3 +40,9 @@ results/v7_*/*
 !results/v7_*/*summary.json
 !results/v7_integrity_audit.json
 !results/v7_experiment_registry.json
+results/v8_*/
+!results/v8_*/
+results/v8_*/*
+!results/v8_*/*summary.json
+!results/v8_integrity_audit.json
+!results/v8_experiment_registry.json

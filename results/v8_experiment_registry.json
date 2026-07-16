@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "scope": "development_only",
+  "independent_final_test": false,
+  "primary_result": {
+    "path": "results/v8_scene_pca_quantile/v7_nonlinear_summary.json",
+    "key": "scene_pca_extra_trees/all_tta_v2_dpt_scene",
+    "status": "primary_development_candidate",
+    "selection_rule": "same pooled recall as V7 with lower false-positive rate under nested strict-group cross-validation",
+    "algorithm_changes": [
+      "fold-fitted PCA over frozen V1 scene embeddings",
+      "ExtraTrees over scene components and detector disagreement features",
+      "linearly interpolated positive-score quantile threshold"
+    ],
+    "metrics": {
+      "roc_auc": 0.9569522672411556,
+      "average_precision": 0.8665877269255889,
+      "recall": 0.9576271186440678,
+      "false_positive_rate": 0.2006125574272588,
+      "precision": 0.46311475409836067
+    }
+  },
+  "baseline": {
+    "version": 7,
+    "path": "results/v7_dpt_nonlinear_calibrated/v7_nonlinear_summary.json",
+    "key": "extra_trees/all_tta_v2_dpt",
+    "metrics": {
+      "roc_auc": 0.9512095413606042,
+      "average_precision": 0.8588064809902106,
+      "recall": 0.9576271186440678,
+      "false_positive_rate": 0.23583460949464014,
+      "precision": 0.4232209737827715
+    }
+  },
+  "required_ablations": [
+    {
+      "path": "results/v8_quantile_no_scene/v7_nonlinear_summary.json",
+      "key": "extra_trees/all_tta_v2_dpt",
+      "status": "threshold_without_scene_features",
+      "metrics": {
+        "recall": 0.940677966101695,
+        "false_positive_rate": 0.20367534456355282
+      }
+    },
+    {
+      "path": "results/v8_scene_pca/v7_nonlinear_summary.json",
+      "key": "scene_pca_extra_trees/all_tta_v2_dpt_scene",
+      "status": "scene_features_with_discrete_recall_threshold",
+      "metrics": {
+        "recall": 0.9661016949152542,
+        "false_positive_rate": 0.24961715160796324
+      }
+    }
+  ],
+  "rejected_valid_runs": [
+    {
+      "path": "results/v8_operating_selection/v7_nonlinear_summary.json",
+      "key": "extra_trees/all_tta_v2_dpt",
+      "reason": "operating-point model selection increased FPR to 0.2527 at the same recall"
+    },
+    {
+      "path": "results/v8_weighted_extra_ap/v7_nonlinear_summary.json",
+      "key": "weighted_extra_trees/all_tta_v2_dpt",
+      "reason": "class-weight search increased FPR to 0.2466 at the same recall"
+    },
+    {
+      "path": "results/v8_weighted_extra_fpr/v7_nonlinear_summary.json",
+      "key": "weighted_extra_trees/all_tta_v2_dpt",
+      "reason": "FPR fell to 0.2113 but recall fell to 0.9492"
+    },
+    {
+      "path": "results/v8_severity_extra/v7_nonlinear_summary.json",
+      "key": "severity_extra_trees/all_tta_v2_dpt",
+      "reason": "continuous severity regression reduced recall and increased FPR"
+    },
+    {
+      "path": "results/v8_scene_pca/v7_nonlinear_summary.json",
+      "key": "scene_pca_rbf_svm/all_tta_v2_dpt_scene",
+      "reason": "scene-aware RBF SVM underperformed the tree head in ranking and threshold metrics"
+    },
+    {
+      "path": "results/v8_scene_pca_r945/v7_nonlinear_summary.json",
+      "key": "scene_pca_extra_trees/all_tta_v2_dpt_scene",
+      "reason": "lower nominal recall reduced FPR to 0.1822 but missed one additional failure"
+    }
+  ],
+  "exploratory_not_promoted": [
+    {
+      "method": "score stacking and hard-negative reweighting",
+      "reason": "screening did not improve same-recall outer-fold ranking beyond the selected scene-PCA model"
+    }
+  ],
+  "integrity_audit": "results/v8_integrity_audit.json",
+  "reporting_rule": "Use only the nested strict-group primary result for performance; label full-development OOF as calibration diagnostics."
+}

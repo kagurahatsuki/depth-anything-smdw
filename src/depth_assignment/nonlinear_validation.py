@@ -4,7 +4,14 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier
+from sklearn.compose import ColumnTransformer
+from sklearn.decomposition import PCA
+from sklearn.ensemble import (
+    ExtraTreesClassifier,
+    ExtraTreesRegressor,
+    HistGradientBoostingClassifier,
+    HistGradientBoostingRegressor,
+)
 from sklearn.impute import SimpleImputer
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
@@ -45,6 +52,43 @@ def estimator_candidates(family: str) -> list[dict[str, object]]:
             for max_features, max_depth in (("sqrt", None), (0.5, None), (0.5, 10))
             for min_samples_leaf in (2, 5, 10)
         ]
+    if family == "weighted_extra_trees":
+        return [
+            {
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": max_depth,
+                "positive_weight": positive_weight,
+            }
+            for max_depth in (None, 10)
+            for positive_weight in (1.0, 2.0, 3.0, 5.0, 8.0)
+        ]
+    if family == "severity_extra_trees":
+        return [
+            {
+                "max_features": max_features,
+                "min_samples_leaf": min_samples_leaf,
+                "max_depth": max_depth,
+            }
+            for max_features, max_depth in ((0.5, None), (0.5, 10), (1.0, 10))
+            for min_samples_leaf in (2, 5, 10)
+        ]
+    if family == "scene_pca_extra_trees":
+        return [
+            {
+                "pca_components": components,
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": 10,
+            }
+            for components in (8, 16, 32)
+        ]
+    if family == "scene_pca_rbf_svm":
+        return [
+            {"pca_components": components, "c": c_value, "gamma": "scale"}
+            for components in (8, 16, 32)
+            for c_value in (1.0, 10.0)
+        ]
     if family == "hist_gradient_boosting":
         return [
             {
@@ -54,6 +98,18 @@ def estimator_candidates(family: str) -> list[dict[str, object]]:
                 "min_samples_leaf": min_samples_leaf,
             }
             for learning_rate, max_leaf_nodes in ((0.03, 7), (0.05, 15), (0.08, 15))
+            for l2_regularization in (1.0, 10.0)
+            for min_samples_leaf in (10, 20)
+        ]
+    if family == "severity_hist_gradient_boosting":
+        return [
+            {
+                "learning_rate": learning_rate,
+                "max_leaf_nodes": max_leaf_nodes,
+                "l2_regularization": l2_regularization,
+                "min_samples_leaf": min_samples_leaf,
+            }
+            for learning_rate, max_leaf_nodes in ((0.03, 7), (0.05, 15))
             for l2_regularization in (1.0, 10.0)
             for min_samples_leaf in (10, 20)
         ]
@@ -71,6 +127,7 @@ def build_estimator(
     parameters: dict[str, object],
     *,
     random_state: int,
+    feature_names: list[str] | None = None,
 ) -> Pipeline:
     if family == "rbf_svm":
         estimator = SVC(
@@ -88,19 +145,97 @@ def build_estimator(
                 ("model", estimator),
             ]
         )
-    if family == "extra_trees":
+    if family in {"extra_trees", "weighted_extra_trees"}:
+        class_weight = (
+            {False: 1.0, True: float(parameters["positive_weight"])}
+            if family == "weighted_extra_trees"
+            else "balanced"
+        )
         estimator = ExtraTreesClassifier(
             n_estimators=int(parameters.get("n_estimators", 400)),
             max_features=parameters["max_features"],
             min_samples_leaf=int(parameters["min_samples_leaf"]),
             max_depth=parameters["max_depth"],
-            class_weight="balanced",
+            class_weight=class_weight,
             random_state=random_state,
             n_jobs=1,
         )
         return Pipeline(
             [("imputer", SimpleImputer(strategy="median")), ("model", estimator)]
         )
+    if family == "severity_extra_trees":
+        estimator = ExtraTreesRegressor(
+            n_estimators=int(parameters.get("n_estimators", 400)),
+            max_features=parameters["max_features"],
+            min_samples_leaf=int(parameters["min_samples_leaf"]),
+            max_depth=parameters["max_depth"],
+            random_state=random_state,
+            n_jobs=1,
+        )
+        return Pipeline(
+            [("imputer", SimpleImputer(strategy="median")), ("model", estimator)]
+        )
+    if family in {"scene_pca_extra_trees", "scene_pca_rbf_svm"}:
+        if feature_names is None:
+            raise ValueError(f"{family} requires named input features")
+        scene_names = [name for name in feature_names if name.startswith("feature_scene_")]
+        base_names = [name for name in feature_names if name not in scene_names]
+        if not scene_names or not base_names:
+            raise ValueError(f"{family} requires both scene and detector features")
+        components = int(parameters["pca_components"])
+        if components > len(scene_names):
+            raise ValueError("PCA component count exceeds the scene embedding width")
+        preprocessor = ColumnTransformer(
+            [
+                (
+                    "base",
+                    Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            ("scaler", StandardScaler()),
+                        ]
+                    ),
+                    base_names,
+                ),
+                (
+                    "scene",
+                    Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            (
+                                "pca",
+                                PCA(
+                                    n_components=components,
+                                    whiten=True,
+                                    random_state=random_state,
+                                ),
+                            ),
+                        ]
+                    ),
+                    scene_names,
+                ),
+            ]
+        )
+        if family == "scene_pca_extra_trees":
+            model = ExtraTreesClassifier(
+                n_estimators=int(parameters.get("n_estimators", 400)),
+                max_features=parameters["max_features"],
+                min_samples_leaf=int(parameters["min_samples_leaf"]),
+                max_depth=parameters["max_depth"],
+                class_weight="balanced",
+                random_state=random_state,
+                n_jobs=1,
+            )
+        else:
+            model = SVC(
+                C=float(parameters["c"]),
+                gamma=parameters["gamma"],
+                kernel="rbf",
+                class_weight="balanced",
+                probability=False,
+                random_state=random_state,
+            )
+        return Pipeline([("preprocessor", preprocessor), ("model", model)])
     if family == "hist_gradient_boosting":
         estimator = HistGradientBoostingClassifier(
             learning_rate=float(parameters["learning_rate"]),
@@ -109,6 +244,19 @@ def build_estimator(
             l2_regularization=float(parameters["l2_regularization"]),
             min_samples_leaf=int(parameters["min_samples_leaf"]),
             class_weight="balanced",
+            random_state=random_state,
+            early_stopping=False,
+        )
+        return Pipeline(
+            [("imputer", SimpleImputer(strategy="median")), ("model", estimator)]
+        )
+    if family == "severity_hist_gradient_boosting":
+        estimator = HistGradientBoostingRegressor(
+            learning_rate=float(parameters["learning_rate"]),
+            max_iter=300,
+            max_leaf_nodes=int(parameters["max_leaf_nodes"]),
+            l2_regularization=float(parameters["l2_regularization"]),
+            min_samples_leaf=int(parameters["min_samples_leaf"]),
             random_state=random_state,
             early_stopping=False,
         )
@@ -133,11 +281,56 @@ def build_estimator(
     raise ValueError(f"Unsupported nonlinear family: {family}")
 
 
+def select_operating_threshold(
+    labels: np.ndarray,
+    scores: np.ndarray,
+    groups: np.ndarray,
+    *,
+    target_recall: float,
+    min_group_recall: float | None,
+    threshold_strategy: str,
+) -> tuple[float, dict[str, float], dict[str, float]]:
+    if threshold_strategy == "positive_quantile_interpolation":
+        if min_group_recall is not None:
+            raise ValueError("Positive-quantile interpolation does not support group recall")
+        positive_scores = np.asarray(scores, dtype=np.float64)[np.asarray(labels, dtype=bool)]
+        if not len(positive_scores):
+            raise ValueError("Threshold interpolation requires positive samples")
+        threshold = float(
+            np.quantile(
+                positive_scores,
+                1.0 - target_recall,
+                method="linear",
+            )
+        )
+        selection_metrics = classification_metrics(labels, scores >= threshold)
+    elif threshold_strategy != "recall_constraint":
+        raise ValueError(f"Unsupported threshold strategy: {threshold_strategy}")
+    elif min_group_recall is None:
+        threshold, selection_metrics = select_threshold_with_recall(
+            labels,
+            scores,
+            target_recall,
+        )
+    else:
+        threshold, selection_metrics = select_threshold_with_group_recall(
+            labels,
+            scores,
+            groups,
+            target_recall=target_recall,
+            min_group_recall=min_group_recall,
+        )
+    operating_metrics = classification_metrics(labels, scores >= threshold)
+    return threshold, selection_metrics, operating_metrics
+
+
 def raw_estimator_scores(estimator: Pipeline, frame: pd.DataFrame) -> np.ndarray:
     if hasattr(estimator, "decision_function"):
         return np.asarray(estimator.decision_function(frame), dtype=np.float64)
-    probabilities = estimator.predict_proba(frame)
-    return np.asarray(probabilities[:, 1], dtype=np.float64)
+    if hasattr(estimator, "predict_proba"):
+        probabilities = estimator.predict_proba(frame)
+        return np.asarray(probabilities[:, 1], dtype=np.float64)
+    return np.asarray(estimator.predict(frame), dtype=np.float64)
 
 
 def normalize_scores(
@@ -161,15 +354,33 @@ def nested_nonlinear_evaluation(
     inner_splits: int = 4,
     target_recall: float = 0.95,
     min_group_recall: float | None = None,
+    selection_objective: str = "average_precision",
+    threshold_strategy: str = "recall_constraint",
     candidates: list[dict[str, object]] | None = None,
     group_column: str = "strict_group_id",
     random_state: int = 20260716,
 ) -> NonlinearEvaluation:
+    if selection_objective not in {"average_precision", "fpr_at_target_recall"}:
+        raise ValueError(f"Unsupported nonlinear selection objective: {selection_objective}")
+    if threshold_strategy not in {
+        "recall_constraint",
+        "positive_quantile_interpolation",
+    }:
+        raise ValueError(f"Unsupported nonlinear threshold strategy: {threshold_strategy}")
     missing = sorted(set(feature_names) - set(frame.columns))
     if missing:
         raise ValueError(f"Missing nonlinear detector features: {missing}")
     working = frame.reset_index(drop=True).copy()
     labels = working["high_error"].to_numpy(dtype=bool)
+    severity_family = family.startswith("severity_")
+    if severity_family:
+        if "ordinal_accuracy" not in working:
+            raise ValueError("Severity regression requires ordinal_accuracy")
+        targets = 1.0 - working["ordinal_accuracy"].to_numpy(dtype=np.float64)
+        if not np.isfinite(targets).all():
+            raise ValueError("Severity regression targets contain non-finite values")
+    else:
+        targets = labels
     parameter_candidates = candidates or estimator_candidates(family)
     outer_folds = build_group_folds(
         working,
@@ -183,6 +394,7 @@ def nested_nonlinear_evaluation(
         outer_train = working.loc[~test_mask].reset_index(drop=True)
         outer_test = working.loc[test_mask].copy()
         train_labels = outer_train["high_error"].to_numpy(dtype=bool)
+        train_targets = targets[~test_mask]
         actual_inner_splits = min(inner_splits, outer_train[group_column].nunique())
         inner_folds = build_group_folds(
             outer_train,
@@ -206,10 +418,11 @@ def nested_nonlinear_evaluation(
                     random_state=(
                         random_state + outer_index * 10_000 + candidate_index * 100 + inner_index
                     ),
+                    feature_names=feature_names,
                 )
                 estimator.fit(
                     outer_train.loc[~validation, feature_names],
-                    train_labels[~validation],
+                    train_targets[~validation],
                 )
                 fitting_raw = raw_estimator_scores(
                     estimator,
@@ -229,36 +442,70 @@ def nested_nonlinear_evaluation(
                 raise RuntimeError("Nonlinear inner scores do not cover every sample")
             ap = average_precision(train_labels, inner_scores)
             auc = roc_auc(train_labels, inner_scores)
-            candidate_results.append(
-                {"parameters": parameters, "average_precision": ap, "roc_auc": auc}
+            candidate_threshold, candidate_threshold_metrics, operating_metrics = (
+                select_operating_threshold(
+                    train_labels,
+                    inner_scores,
+                    outer_train[group_column].to_numpy(),
+                    target_recall=target_recall,
+                    min_group_recall=min_group_recall,
+                    threshold_strategy=threshold_strategy,
+                )
             )
-            key = (ap, auc, -candidate_index)
+            candidate_results.append(
+                {
+                    "parameters": parameters,
+                    "average_precision": ap,
+                    "roc_auc": auc,
+                    "threshold": candidate_threshold,
+                    "threshold_selection_metrics": candidate_threshold_metrics,
+                    "operating_metrics": operating_metrics,
+                }
+            )
+            if selection_objective == "average_precision":
+                key = (ap, auc, -candidate_index)
+            else:
+                key = (
+                    -operating_metrics["false_positive_rate"],
+                    operating_metrics["recall"],
+                    operating_metrics["precision"],
+                    ap,
+                    auc,
+                    -candidate_index,
+                )
             if best is None or key > best[0]:
-                best = (key, candidate_index, parameters, inner_scores)
+                best = (
+                    key,
+                    candidate_index,
+                    parameters,
+                    inner_scores,
+                    ap,
+                    auc,
+                    candidate_threshold,
+                    candidate_threshold_metrics,
+                    operating_metrics,
+                )
         if best is None:
             raise RuntimeError(f"No nonlinear model selected for outer fold {outer_index}")
 
-        key, candidate_index, parameters, inner_scores = best
-        if min_group_recall is None:
-            raw_threshold, threshold_metrics = select_threshold_with_recall(
-                train_labels,
-                inner_scores,
-                target_recall,
-            )
-        else:
-            raw_threshold, threshold_metrics = select_threshold_with_group_recall(
-                train_labels,
-                inner_scores,
-                outer_train[group_column].to_numpy(),
-                target_recall=target_recall,
-                min_group_recall=min_group_recall,
-            )
+        (
+            selection_key,
+            candidate_index,
+            parameters,
+            inner_scores,
+            inner_ap,
+            inner_auc,
+            raw_threshold,
+            threshold_metrics,
+            inner_operating_metrics,
+        ) = best
         estimator = build_estimator(
             family,
             parameters,
             random_state=random_state + outer_index * 10_000 + candidate_index,
+            feature_names=feature_names,
         )
-        estimator.fit(outer_train[feature_names], train_labels)
+        estimator.fit(outer_train[feature_names], train_targets)
         train_raw = raw_estimator_scores(estimator, outer_train[feature_names])
         _, score_mean, score_scale = normalize_scores(train_raw)
         test_raw = raw_estimator_scores(estimator, outer_test[feature_names])
@@ -273,10 +520,14 @@ def nested_nonlinear_evaluation(
                 "outer_fold": outer_index,
                 "test_groups": test_groups,
                 "selected_parameters": parameters,
-                "inner_average_precision": key[0],
-                "inner_roc_auc": key[1],
+                "selection_objective": selection_objective,
+                "threshold_strategy": threshold_strategy,
+                "selection_key": selection_key,
+                "inner_average_precision": inner_ap,
+                "inner_roc_auc": inner_auc,
                 "threshold": raw_threshold,
                 "threshold_metrics": threshold_metrics,
+                "inner_operating_metrics": inner_operating_metrics,
                 "score_mean": score_mean,
                 "score_scale": score_scale,
                 "candidate_results": candidate_results,
@@ -292,6 +543,9 @@ def nested_nonlinear_evaluation(
             "each_validation_score_is_normalized_by_its_fitted_models_training_scores"
         ),
         "family": family,
+        "prediction_target": "continuous_error_severity" if severity_family else "high_error",
+        "selection_objective": selection_objective,
+        "threshold_strategy": threshold_strategy,
         "feature_count": len(feature_names),
         "features": feature_names,
         "outer_splits": outer_splits,

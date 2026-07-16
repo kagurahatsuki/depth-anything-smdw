@@ -2,8 +2,12 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from depth_assignment.nonlinear_validation import nested_nonlinear_evaluation
+from depth_assignment.nonlinear_validation import (
+    nested_nonlinear_evaluation,
+    select_operating_threshold,
+)
 
 
 def nonlinear_frame() -> pd.DataFrame:
@@ -38,10 +42,97 @@ def test_nested_nonlinear_evaluation_preserves_groups() -> None:
         candidates=[
             {"max_features": 1.0, "min_samples_leaf": 1, "max_depth": None}
         ],
+        selection_objective="fpr_at_target_recall",
     )
 
     assert len(evaluation.samples) == len(frame)
     assert evaluation.samples["sample_id"].is_unique
     assert np.isfinite(evaluation.samples["risk_score"]).all()
+    assert evaluation.summary["selection_objective"] == "fpr_at_target_recall"
     for _, group in evaluation.samples.groupby("strict_group_id"):
         assert group["outer_fold"].nunique() == 1
+
+
+def test_severity_regression_produces_finite_risk_scores() -> None:
+    frame = nonlinear_frame()
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second"],
+        family="severity_extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+                "n_estimators": 10,
+            }
+        ],
+    )
+    assert np.isfinite(evaluation.samples["risk_score"]).all()
+    assert evaluation.summary["prediction_target"] == "continuous_error_severity"
+
+
+def test_scene_pca_is_fitted_inside_grouped_evaluation() -> None:
+    frame = nonlinear_frame()
+    frame["feature_scene_000"] = np.linspace(-1.0, 1.0, len(frame))
+    frame["feature_scene_001"] = np.sin(np.arange(len(frame)))
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second", "feature_scene_000", "feature_scene_001"],
+        family="scene_pca_extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "pca_components": 2,
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+                "n_estimators": 10,
+            }
+        ],
+    )
+    assert len(evaluation.samples) == len(frame)
+    assert evaluation.summary["feature_count"] == 4
+
+
+def test_positive_quantile_threshold_is_recorded() -> None:
+    frame = nonlinear_frame()
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second"],
+        family="extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        threshold_strategy="positive_quantile_interpolation",
+        candidates=[
+            {
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+                "n_estimators": 10,
+            }
+        ],
+    )
+    assert evaluation.summary["threshold_strategy"] == "positive_quantile_interpolation"
+
+
+def test_positive_quantile_threshold_interpolates_positive_scores() -> None:
+    labels = np.array([True, True, True, True, False, False])
+    scores = np.array([0.1, 0.2, 0.3, 0.4, 0.15, 0.25])
+
+    threshold, selection, operating = select_operating_threshold(
+        labels,
+        scores,
+        np.array(["a", "b", "c", "d", "e", "f"]),
+        target_recall=0.75,
+        min_group_recall=None,
+        threshold_strategy="positive_quantile_interpolation",
+    )
+
+    assert threshold == pytest.approx(0.175)
+    assert selection == operating
+    assert operating["recall"] == pytest.approx(0.75)
+    assert operating["false_positive_rate"] == pytest.approx(0.5)

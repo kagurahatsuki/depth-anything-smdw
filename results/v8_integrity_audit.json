@@ -1,0 +1,353 @@
+{
+  "version": 8,
+  "status": "pass",
+  "checks_passed": 18,
+  "checks": [
+    {
+      "name": "required_files_exist",
+      "passed": true,
+      "details": {
+        "manifest": true,
+        "features": true,
+        "scene_embeddings": true,
+        "v7_samples": true,
+        "v7_summary": true,
+        "v7_audit": true,
+        "v8_samples": true,
+        "v8_summary": true,
+        "no_scene_summary": true,
+        "discrete_summary": true,
+        "experiment_registry": true,
+        "training_oof": true,
+        "model": true,
+        "config": true
+      }
+    },
+    {
+      "name": "manifest_integrity",
+      "passed": true,
+      "details": {
+        "samples": 1057,
+        "strict_groups": 23
+      }
+    },
+    {
+      "name": "v7_source_audit_passed",
+      "passed": true,
+      "details": {
+        "status": "pass",
+        "checks": 19
+      }
+    },
+    {
+      "name": "base_feature_integrity",
+      "passed": true,
+      "details": {
+        "samples": 1057,
+        "detector_features": 98
+      }
+    },
+    {
+      "name": "scene_embedding_integrity",
+      "passed": true,
+      "details": {
+        "samples": 1057,
+        "embedding_width": 768,
+        "forbidden_names": []
+      }
+    },
+    {
+      "name": "v7_strict_outer_coverage",
+      "passed": true,
+      "details": {
+        "samples": 771,
+        "groups": 20
+      }
+    },
+    {
+      "name": "v8_strict_outer_coverage",
+      "passed": true,
+      "details": {
+        "samples": 771,
+        "groups": 20
+      }
+    },
+    {
+      "name": "v8_threshold_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "samples": 771.0,
+        "positive_samples": 118.0,
+        "true_positive": 113.0,
+        "false_positive": 131.0,
+        "false_negative": 5.0,
+        "true_negative": 522.0,
+        "precision": 0.46311475409836067,
+        "recall": 0.9576271186440678,
+        "f1": 0.6243093922651933,
+        "false_positive_rate": 0.2006125574272588,
+        "accuracy": 0.8236057068741893
+      }
+    },
+    {
+      "name": "v8_ranking_metrics_recalculate",
+      "passed": true,
+      "details": {
+        "roc_auc": 0.9569522672411556,
+        "average_precision": 0.8665877269255889
+      }
+    },
+    {
+      "name": "v8_nested_protocol_and_fold_fitted_pca",
+      "passed": true,
+      "details": {
+        "protocol": "nested_group_cross_validation",
+        "threshold_strategy": "positive_quantile_interpolation",
+        "features": 866
+      }
+    },
+    {
+      "name": "experiment_registry_matches_primary_summary",
+      "passed": true,
+      "details": {
+        "roc_auc": 0.9569522672411556,
+        "average_precision": 0.8665877269255889,
+        "recall": 0.9576271186440678,
+        "false_positive_rate": 0.2006125574272588,
+        "precision": 0.46311475409836067
+      }
+    },
+    {
+      "name": "v8_same_recall_lower_fpr_than_v7",
+      "passed": true,
+      "details": {
+        "v7": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 113.0,
+          "false_positive": 154.0,
+          "false_negative": 5.0,
+          "true_negative": 499.0,
+          "precision": 0.4232209737827715,
+          "recall": 0.9576271186440678,
+          "f1": 0.5870129870129869,
+          "false_positive_rate": 0.23583460949464014,
+          "accuracy": 0.7937743190661478
+        },
+        "v8": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 113.0,
+          "false_positive": 131.0,
+          "false_negative": 5.0,
+          "true_negative": 522.0,
+          "precision": 0.46311475409836067,
+          "recall": 0.9576271186440678,
+          "f1": 0.6243093922651933,
+          "false_positive_rate": 0.2006125574272588,
+          "accuracy": 0.8236057068741893
+        },
+        "corrected_v7_false_alarms": 31,
+        "new_v8_false_alarms": 8,
+        "recovered_v7_failures": 1,
+        "new_v8_misses": 1,
+        "paired_exact_binomial_p": 0.0002940768754342571,
+        "group_bootstrap": {
+          "iterations": 20000,
+          "unit": "strict_scene_group",
+          "fpr": {
+            "statistic": "v8_minus_v7",
+            "observed": -0.035222052067381326,
+            "ci95": [
+              -0.06315789473684211,
+              -0.0132800655783944
+            ],
+            "probability_below_zero": 0.9998
+          },
+          "recall": {
+            "statistic": "v8_minus_v7",
+            "observed": 0.0,
+            "ci95": [
+              -0.02702702702702703,
+              0.022727272727272728
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "v8_paired_improvement_is_statistically_supported",
+      "passed": true,
+      "details": {
+        "corrected": 31,
+        "new": 8,
+        "paired_p": 0.0002940768754342571,
+        "group_ci95": [
+          -0.06315789473684211,
+          -0.0132800655783944
+        ]
+      }
+    },
+    {
+      "name": "scene_and_interpolated_threshold_ablations",
+      "passed": true,
+      "details": {
+        "primary": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 113.0,
+          "false_positive": 131.0,
+          "false_negative": 5.0,
+          "true_negative": 522.0,
+          "precision": 0.46311475409836067,
+          "recall": 0.9576271186440678,
+          "f1": 0.6243093922651933,
+          "false_positive_rate": 0.2006125574272588,
+          "accuracy": 0.8236057068741893
+        },
+        "no_scene_quantile": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 111.0,
+          "false_positive": 133.0,
+          "false_negative": 7.0,
+          "true_negative": 520.0,
+          "precision": 0.45491803278688525,
+          "recall": 0.940677966101695,
+          "f1": 0.6132596685082873,
+          "false_positive_rate": 0.20367534456355282,
+          "accuracy": 0.8184176394293126
+        },
+        "scene_discrete_threshold": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 114.0,
+          "false_positive": 163.0,
+          "false_negative": 4.0,
+          "true_negative": 490.0,
+          "precision": 0.41155234657039713,
+          "recall": 0.9661016949152542,
+          "f1": 0.5772151898734177,
+          "false_positive_rate": 0.24961715160796324,
+          "accuracy": 0.7833981841763943
+        }
+      }
+    },
+    {
+      "name": "saved_model_matches_config",
+      "passed": true,
+      "details": {
+        "features": 866,
+        "pca_components": 8,
+        "threshold": 0.448373275633881
+      }
+    },
+    {
+      "name": "saved_model_scores_are_finite",
+      "passed": true,
+      "details": {
+        "samples": 771,
+        "minimum": 0.37763212122953965,
+        "maximum": 0.9170624162809755
+      }
+    },
+    {
+      "name": "training_oof_is_reproducible_calibration_only",
+      "passed": true,
+      "details": {
+        "samples": 771.0,
+        "positive_samples": 118.0,
+        "true_positive": 112.0,
+        "false_positive": 145.0,
+        "false_negative": 6.0,
+        "true_negative": 508.0,
+        "precision": 0.4357976653696498,
+        "recall": 0.9491525423728814,
+        "f1": 0.5973333333333334,
+        "false_positive_rate": 0.222052067381317,
+        "accuracy": 0.8041504539559015
+      }
+    },
+    {
+      "name": "no_false_independent_test_claim",
+      "passed": true,
+      "details": "development_only_nested_group_cross_validation"
+    }
+  ],
+  "detector_comparison": {
+    "v7": {
+      "samples": 771.0,
+      "positive_samples": 118.0,
+      "true_positive": 113.0,
+      "false_positive": 154.0,
+      "false_negative": 5.0,
+      "true_negative": 499.0,
+      "precision": 0.4232209737827715,
+      "recall": 0.9576271186440678,
+      "f1": 0.5870129870129869,
+      "false_positive_rate": 0.23583460949464014,
+      "accuracy": 0.7937743190661478
+    },
+    "v8": {
+      "samples": 771.0,
+      "positive_samples": 118.0,
+      "true_positive": 113.0,
+      "false_positive": 131.0,
+      "false_negative": 5.0,
+      "true_negative": 522.0,
+      "precision": 0.46311475409836067,
+      "recall": 0.9576271186440678,
+      "f1": 0.6243093922651933,
+      "false_positive_rate": 0.2006125574272588,
+      "accuracy": 0.8236057068741893
+    },
+    "corrected_v7_false_alarms": 31,
+    "new_v8_false_alarms": 8,
+    "recovered_v7_failures": 1,
+    "new_v8_misses": 1,
+    "paired_exact_binomial_p": 0.0002940768754342571,
+    "group_bootstrap": {
+      "iterations": 20000,
+      "unit": "strict_scene_group",
+      "fpr": {
+        "statistic": "v8_minus_v7",
+        "observed": -0.035222052067381326,
+        "ci95": [
+          -0.06315789473684211,
+          -0.0132800655783944
+        ],
+        "probability_below_zero": 0.9998
+      },
+      "recall": {
+        "statistic": "v8_minus_v7",
+        "observed": 0.0,
+        "ci95": [
+          -0.02702702702702703,
+          0.022727272727272728
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "All V8 performance comparisons are development-only nested group cross-validation.",
+    "The group bootstrap measures scene-group sampling uncertainty but is not an independent final test.",
+    "V8 algorithm and operating-point selection occurred on the same development corpus.",
+    "Per-fold recall remains variable because only 118 positive samples are distributed across 20 scene groups."
+  ],
+  "hashes": {
+    "manifest": "a859ee9684f3e79ab052ac09eb4ac4a99f0384995b38d8c4b3727d800b3da5a0",
+    "features": "760d4207e7ade74e6502a25d5e5c8962b52150fae007ec1d0f0618e311b25d78",
+    "scene_embeddings": "9dc6c4e16fff4705f6b6e84719b9571056368f1570d1b178bf13ba773b27e3fb",
+    "v7_samples": "681bfd0d71e2821d2668a9953272809b6c416d662f114b17f50efa0a9201e00d",
+    "v7_summary": "a7a6ba9576b01bbeecf498af9f171ac54476a5c29c029ed572505259b43399ce",
+    "v7_audit": "ad67ba6856458f9582185ed8519dc56827af80a238d923e276a269db47e720c7",
+    "v8_samples": "7ca7c2e97e65309db3834a0ccf31674c0b804c7e66afac9a0621bc90951d9d13",
+    "v8_summary": "6c57e407a1d8470b3cda674866d5b54d1572f9218dbf8148472a9e3057b6c680",
+    "no_scene_summary": "202adc9cc6e6a7e2459a7cc85d2d0c3ad75e00130ad8facb7935197bbc3cebbc",
+    "discrete_summary": "f63cf1ae0747b3392907e6369f5b1b94530f4ba47e68e5d66df1ead6a333d9f6",
+    "experiment_registry": "053f4e2388cc550607e27a42431366d182879554075240f0d10d05f8fa1ac9ff",
+    "training_oof": "ea808e1c7ddfd84e4de03f8ed225db57d4f31f507157195e9094c06b24034e51",
+    "model": "959256781bc9704f1d4d0e080c7749dd727a059816b1887575492bb5f62e2ec4",
+    "config": "f27148d09fdb4af1455945adaac6dacd98c2bdfe98b8553eea0705540d39f1f0"
+  }
+}
