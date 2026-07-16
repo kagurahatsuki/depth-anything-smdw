@@ -1,0 +1,234 @@
+{
+  "version": 10,
+  "status": "pass",
+  "checks_passed": 9,
+  "checks": [
+    {
+      "name": "required_files_exist",
+      "passed": true,
+      "details": {
+        "registry": true,
+        "target": true,
+        "cache_index": true,
+        "head_summary": true,
+        "head_samples": true,
+        "equal_summary": true,
+        "raw_summary": true,
+        "sweep_summary": true,
+        "sweep_samples": true,
+        "candidate_summary": true,
+        "candidate_samples": true,
+        "v8_audit": true
+      }
+    },
+    {
+      "name": "v8_reference_audit_passed",
+      "passed": true,
+      "details": {
+        "status": "pass",
+        "version": 8
+      }
+    },
+    {
+      "name": "pixel_target_matches_ordinal_failure",
+      "passed": true,
+      "details": {
+        "protocol": "target_sanity_check_no_learned_model",
+        "samples": 771,
+        "positive_samples": 118,
+        "grid_shape": [
+          37,
+          49
+        ],
+        "anchor_count": 96,
+        "mean_target_vs_ordinal_error_spearman": 0.9668869190050571,
+        "mean_target_vs_ordinal_error_mae": 0.02690410110556448,
+        "mean_target_failure_roc_auc": 0.996158538168038,
+        "mean_target_failure_average_precision": 0.979952138758455,
+        "mean_target_oracle_fpr_at_recall_95": 0.02450229709035222,
+        "warning": "This validates the supervision target using ground truth. It is an upper-bound sanity check, not a deployable detector result."
+      }
+    },
+    {
+      "name": "pixel_cache_is_complete_and_finite",
+      "passed": true,
+      "details": {
+        "samples": 771,
+        "groups": 20,
+        "bytes": 564095211,
+        "aggregate_sha256": "7ab14fdb4d7ece380fe0bd6850e1272a78f9ecde36e5d1ff84aa2eed7cbf3870",
+        "shapes_valid": true,
+        "values_valid": true
+      }
+    },
+    {
+      "name": "standalone_pixel_oof_recalculates",
+      "passed": true,
+      "details": {
+        "risk_score": {
+          "roc_auc": 0.8836530225556104,
+          "average_precision": 0.7683926057874647,
+          "oracle_fpr_at_recall_90": 0.44104134762633995,
+          "oracle_fpr_at_recall_95": 0.8606431852986217,
+          "risk_error_spearman": 0.5436891603672075
+        },
+        "map_mean": {
+          "roc_auc": 0.9279725906507125,
+          "average_precision": 0.8304975784933335,
+          "oracle_fpr_at_recall_90": 0.20367534456355282,
+          "oracle_fpr_at_recall_95": 0.5742725880551302,
+          "risk_error_spearman": 0.7116379519555844
+        },
+        "map_top10_mean": {
+          "roc_auc": 0.9205492252186778,
+          "average_precision": 0.7935727353405752,
+          "oracle_fpr_at_recall_90": 0.19142419601837674,
+          "oracle_fpr_at_recall_95": 0.5421133231240429,
+          "risk_error_spearman": 0.7191082443366753
+        },
+        "map_std": {
+          "roc_auc": 0.8453292496171516,
+          "average_precision": 0.6468182924152128,
+          "oracle_fpr_at_recall_90": 0.5773353751914242,
+          "oracle_fpr_at_recall_95": 0.8499234303215927,
+          "risk_error_spearman": 0.6425563700754531
+        }
+      }
+    },
+    {
+      "name": "candidate_strict_result_recalculates",
+      "passed": true,
+      "details": {
+        "ranking": {
+          "roc_auc": 0.9692293716095206,
+          "average_precision": 0.8892714118998984,
+          "oracle_fpr_at_recall_90": 0.10413476263399694,
+          "oracle_fpr_at_recall_95": 0.16845329249617153,
+          "risk_error_spearman": 0.7655870409171459
+        },
+        "thresholded": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 113.0,
+          "false_positive": 109.0,
+          "false_negative": 5.0,
+          "true_negative": 544.0,
+          "precision": 0.509009009009009,
+          "recall": 0.9576271186440678,
+          "f1": 0.6647058823529411,
+          "false_positive_rate": 0.1669218989280245,
+          "accuracy": 0.8521400778210116
+        }
+      }
+    },
+    {
+      "name": "candidate_is_transparently_post_hoc",
+      "passed": true,
+      "details": {
+        "configuration_count": 154,
+        "same_recall_lower_fp_configurations": 15,
+        "candidate_rows": 1
+      }
+    },
+    {
+      "name": "candidate_is_not_overclaimed",
+      "passed": true,
+      "details": {
+        "paired_exchange": {
+          "corrected_v8_false_positives": 34,
+          "introduced_false_positives": 12,
+          "negative_mcnemar_exact_p": 0.0016414913408482334,
+          "v8_only_true_positives": 2,
+          "fusion_only_true_positives": 2
+        },
+        "group_bootstrap": {
+          "repetitions": 20000,
+          "fpr_delta_mean": -0.03316095539924874,
+          "fpr_delta_ci95_low": -0.06887061463521428,
+          "fpr_delta_ci95_high": 0.004366971367461515,
+          "probability_fpr_lower": 0.95425,
+          "recall_delta_mean": -0.0020815523455001927,
+          "recall_delta_ci95_low": -0.046511627906976716,
+          "recall_delta_ci95_high": 0.02970297029702973
+        }
+      }
+    },
+    {
+      "name": "registry_preserves_v8_as_official",
+      "passed": true,
+      "details": {
+        "status": "exploratory_candidate_not_promoted",
+        "official_detector_version": 8,
+        "candidate": {
+          "name": "selected_exploratory_candidate",
+          "path": "results/v10_pixel_fusion_candidate/summary.json",
+          "pixel_weight": 0.3,
+          "pixel_score_mode": "normalized",
+          "target_inner_recall": 0.945,
+          "true_positive": 113,
+          "false_positive": 109,
+          "false_negative": 5,
+          "roc_auc": 0.9692293716095206,
+          "average_precision": 0.8892714118998984,
+          "paired_negative_exact_p": 0.0016414913408482334,
+          "group_bootstrap_fpr_delta_ci95": [
+            -0.06887061463521428,
+            0.004366971367461515
+          ],
+          "decision": "retain as candidate; do not promote without independent scenes"
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "registry": {
+      "path": "results/v10_experiment_registry.json",
+      "sha256": "30f34c535a331ce1522cf4d9808aae20e3fd07b655799b0bae8473d7ddf4cd34"
+    },
+    "target": {
+      "path": "results/v10_pixel_target_validation/summary.json",
+      "sha256": "a6da851990c10451a71a24b6d94c25a9824267dcd92516e7b0d304149df24fd3"
+    },
+    "cache_index": {
+      "path": "results/v10_pixel_cache/index.csv",
+      "sha256": "1667b2912fd2f66daf27cf8d4e43742d89cb4e057234f58639b8604833ff1275"
+    },
+    "head_summary": {
+      "path": "results/v10_pixel_head_oof/summary.json",
+      "sha256": "29939fe045e61293b299618545a39fc95070a6d83b0173241e101d7ffba7d8e6"
+    },
+    "head_samples": {
+      "path": "results/v10_pixel_head_oof/oof_samples.csv",
+      "sha256": "aad601e3ef1b3cc918c12e40f21ddc17ab789eb29cb1c9916d5abb1cfcda09e3"
+    },
+    "equal_summary": {
+      "path": "results/v10_pixel_fusion_nested/summary.json",
+      "sha256": "413dc1d3d987bdac73fbb6f6ac8d73ac8678554b66eb8e20e00180650a8d7da2"
+    },
+    "raw_summary": {
+      "path": "results/v10_pixel_fusion_raw_r960/summary.json",
+      "sha256": "8c0c3c161fe40659b15a94e39f6bd526aad907a7bc02d32be27cb59eb9fac6b2"
+    },
+    "sweep_summary": {
+      "path": "results/v10_pixel_fusion_sweep/summary.json",
+      "sha256": "8844059680bff6cf11f8f2fa3b61f1f7f2c0b803165fa9e30205227fec39ea0a"
+    },
+    "sweep_samples": {
+      "path": "results/v10_pixel_fusion_sweep/sweep.csv",
+      "sha256": "fb150cb98d4b6168afd3b90e8d11a72596b0d1194ad4ecbc333fb1d889b3fe40"
+    },
+    "candidate_summary": {
+      "path": "results/v10_pixel_fusion_candidate/summary.json",
+      "sha256": "72422b41783543cf5cbc3a344a77eb746d94185444548f6f2a791a818accc897"
+    },
+    "candidate_samples": {
+      "path": "results/v10_pixel_fusion_candidate/samples.csv",
+      "sha256": "b22e004fa878f0116f3199680e498acf1006a63d2a656b9df19a4bdd6d4168e1"
+    },
+    "v8_audit": {
+      "path": "results/v8_integrity_audit.json",
+      "sha256": "bb22bd60ca02eb3cae550914e1cbc7ef68e8e6367da16aaf85a72ad5f84dad47"
+    }
+  },
+  "conclusion": "The pixel head adds ranking information and nominates a 113 TP / 109 FP development-fold candidate, but V8 remains official because the candidate was selected post hoc and its strict-group bootstrap interval crosses zero."
+}

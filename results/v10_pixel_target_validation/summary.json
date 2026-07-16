@@ -1,0 +1,16 @@
+{
+  "protocol": "target_sanity_check_no_learned_model",
+  "samples": 771,
+  "positive_samples": 118,
+  "grid_shape": [
+    37,
+    49
+  ],
+  "anchor_count": 96,
+  "mean_target_vs_ordinal_error_spearman": 0.9668869190050571,
+  "mean_target_vs_ordinal_error_mae": 0.02690410110556448,
+  "mean_target_failure_roc_auc": 0.996158538168038,
+  "mean_target_failure_average_precision": 0.979952138758455,
+  "mean_target_oracle_fpr_at_recall_95": 0.02450229709035222,
+  "warning": "This validates the supervision target using ground truth. It is an upper-bound sanity check, not a deployable detector result."
+}

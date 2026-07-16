@@ -1,0 +1,102 @@
+{
+  "version": 10,
+  "date": "2026-07-16",
+  "status": "exploratory_candidate_not_promoted",
+  "official_detector_version": 8,
+  "independent_final_test": false,
+  "method": {
+    "name": "pixel-level ordinal-error side head",
+    "frozen_backbone": "LiheYoung/depth-anything-small-hf",
+    "hidden_layers": [3, 6, 9, 12],
+    "projection": "fixed label-free 48-dimensional orthogonal projection per layer",
+    "pixel_target": "token-wise ordinal violation rate against 96 deterministic anchors",
+    "fusion": "V8 score plus cross-fitted pixel-map mean"
+  },
+  "data_scope": {
+    "dataset": "DIODE development validation set",
+    "samples": 771,
+    "positive_samples": 118,
+    "strict_scene_groups": 20,
+    "failure_definition": "ordinal_accuracy < 0.8"
+  },
+  "trials": [
+    {
+      "name": "pixel_target_sanity_check",
+      "path": "results/v10_pixel_target_validation/summary.json",
+      "role": "ground-truth target upper-bound check",
+      "spearman": 0.9668869190050571,
+      "roc_auc": 0.996158538168038,
+      "average_precision": 0.979952138758455
+    },
+    {
+      "name": "standalone_pixel_head",
+      "path": "results/v10_pixel_head_oof/summary.json",
+      "role": "fixed-hyperparameter strict group OOF ranking diagnostic",
+      "roc_auc": 0.9279725906507125,
+      "average_precision": 0.8304975784933335,
+      "oracle_fpr_at_recall_95": 0.5742725880551302,
+      "decision": "not usable alone"
+    },
+    {
+      "name": "equal_weight_nested_fusion",
+      "path": "results/v10_pixel_fusion_nested/summary.json",
+      "pixel_weight": 0.5,
+      "pixel_score_mode": "normalized",
+      "target_inner_recall": 0.95,
+      "true_positive": 113,
+      "false_positive": 131,
+      "decision": "ranking improved but thresholded result tied V8"
+    },
+    {
+      "name": "raw_scale_nested_fusion",
+      "path": "results/v10_pixel_fusion_raw_r960/summary.json",
+      "pixel_weight": 0.4,
+      "pixel_score_mode": "raw",
+      "target_inner_recall": 0.96,
+      "true_positive": 113,
+      "false_positive": 135,
+      "decision": "rejected"
+    },
+    {
+      "name": "post_hoc_sensitivity_sweep",
+      "path": "results/v10_pixel_fusion_sweep/summary.json",
+      "configuration_count": 154,
+      "same_recall_lower_fp_configurations": 15,
+      "decision": "used only to nominate an independent-test candidate"
+    },
+    {
+      "name": "selected_exploratory_candidate",
+      "path": "results/v10_pixel_fusion_candidate/summary.json",
+      "pixel_weight": 0.3,
+      "pixel_score_mode": "normalized",
+      "target_inner_recall": 0.945,
+      "true_positive": 113,
+      "false_positive": 109,
+      "false_negative": 5,
+      "roc_auc": 0.9692293716095206,
+      "average_precision": 0.8892714118998984,
+      "paired_negative_exact_p": 0.0016414913408482334,
+      "group_bootstrap_fpr_delta_ci95": [
+        -0.06887061463521428,
+        0.004366971367461515
+      ],
+      "decision": "retain as candidate; do not promote without independent scenes"
+    }
+  ],
+  "reference_v8": {
+    "true_positive": 113,
+    "false_positive": 131,
+    "false_negative": 5,
+    "roc_auc": 0.9569522672411556,
+    "average_precision": 0.8665877269255889
+  },
+  "promotion_decision": {
+    "promoted": false,
+    "reason": [
+      "The selected 113 TP / 109 FP configuration was chosen after a 154-configuration development-fold sweep.",
+      "The strict-scene bootstrap FPR-delta confidence interval still crosses zero.",
+      "No independent scene-level test set is available."
+    ],
+    "next_required_test": "Freeze normalized pixel weight 0.3 and target recall 0.945, then evaluate once on new scene groups."
+  }
+}

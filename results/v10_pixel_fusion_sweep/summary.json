@@ -1,0 +1,32 @@
+{
+  "version": 10,
+  "protocol": "post_hoc_nested_component_sensitivity_sweep",
+  "configuration_count": 154,
+  "eligible_configuration_count": 89,
+  "eligibility_rule": "true_positive >= 113",
+  "best_eligible_configuration": {
+    "pixel_score_mode": "normalized",
+    "pixel_weight": 0.3,
+    "target_inner_recall": 0.945,
+    "samples": 771.0,
+    "positive_samples": 118.0,
+    "true_positive": 113.0,
+    "false_positive": 109.0,
+    "false_negative": 5.0,
+    "true_negative": 544.0,
+    "precision": 0.509009009009009,
+    "recall": 0.9576271186440678,
+    "f1": 0.6647058823529411,
+    "false_positive_rate": 0.1669218989280245,
+    "accuracy": 0.8521400778210116,
+    "roc_auc": 0.9692293716095206,
+    "average_precision": 0.8892714118998984,
+    "oracle_fpr_at_recall_95": 0.16845329249617153
+  },
+  "v8_reference": {
+    "true_positive": 113,
+    "false_positive": 131,
+    "false_negative": 5
+  },
+  "warning": "This is a multiple-comparison exploration over development folds. The best configuration is optimistically selected and is not confirmatory evidence."
+}
