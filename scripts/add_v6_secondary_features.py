@@ -59,11 +59,22 @@ def extract_secondary_row(
     elapsed = time.perf_counter() - started
     if not all(np.isfinite(value) for value in values.values()):
         raise ValueError(f"Non-finite secondary feature for sample {base_row['sample_id']}")
+    provenance = {
+        f"{prefix}_model_id": secondary_row["model_id"],
+        f"{prefix}_model_revision": secondary_row["model_revision"],
+        f"{prefix}_feature_elapsed_seconds": elapsed,
+    }
+    if prefix == "v2":
+        provenance.update(
+            {
+                "secondary_model_id": secondary_row["model_id"],
+                "secondary_model_revision": secondary_row["model_revision"],
+                "secondary_feature_elapsed_seconds": elapsed,
+            }
+        )
     return {
         **base_row,
-        "secondary_model_id": secondary_row["model_id"],
-        "secondary_model_revision": secondary_row["model_revision"],
-        "secondary_feature_elapsed_seconds": elapsed,
+        **provenance,
         **{f"feature_{prefix}_{name}": value for name, value in values.items()},
     }
 

@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Reproducible failure analysis and robust inference experiments for Depth Anything."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+  "joblib>=1.4,<2",
   "matplotlib>=3.8,<4",
   "numpy>=1.26,<3",
   "opencv-python>=4.9,<5",
@@ -12,6 +13,7 @@ dependencies = [
   "psutil>=5.9,<8",
   "pyyaml>=6,<7",
   "scipy>=1.12,<2",
+  "scikit-learn==1.7.2",
   "torch==2.7.0",
   "torchvision==0.22.0",
   "tqdm>=4.66,<5",

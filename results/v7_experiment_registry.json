@@ -1,0 +1,79 @@
+{
+  "version": 7,
+  "scope": "development_only",
+  "independent_final_test": false,
+  "primary_result": {
+    "path": "results/v7_dpt_nonlinear_calibrated/v7_nonlinear_summary.json",
+    "key": "extra_trees/all_tta_v2_dpt",
+    "status": "primary_development_candidate",
+    "selection_rule": "same recall as V6 with lower false-positive rate",
+    "metrics": {
+      "roc_auc": 0.9512095413606042,
+      "average_precision": 0.8588064809902106,
+      "recall": 0.9576271186440678,
+      "false_positive_rate": 0.23583460949464014,
+      "precision": 0.4232209737827715
+    }
+  },
+  "valid_ablations": [
+    {
+      "path": "results/v7_dpt_linear/v6_ablation_summary.json",
+      "status": "linear_dpt_ablation"
+    },
+    {
+      "path": "results/v7_nonlinear_calibrated/v7_nonlinear_summary.json",
+      "key": "extra_trees/all_tta_v2",
+      "status": "no_dpt_ablation",
+      "metrics": {
+        "recall": 0.940677966101695,
+        "false_positive_rate": 0.2312404287901991
+      }
+    }
+  ],
+  "exploratory_utility_routing": [
+    {
+      "path": "results/v7_utility_extra/v7_utility_summary.json",
+      "status": "promising_but_mean_gain_ci_crosses_zero"
+    },
+    {
+      "path": "results/v7_utility_extra_v1v2/v7_utility_summary.json",
+      "status": "candidate_set_ablation"
+    },
+    {
+      "path": "results/v7_utility_hist/v7_utility_summary.json",
+      "status": "algorithm_replication"
+    },
+    {
+      "path": "results/v7_utility_ridge/v7_utility_summary.json",
+      "status": "linear_baseline"
+    }
+  ],
+  "superseded_runs": [
+    {
+      "path": "results/v7_nonlinear/v7_nonlinear_summary.json",
+      "reason": "inner OOF scores were normalized globally instead of by each fitted model"
+    },
+    {
+      "path": "results/v7_dpt_nonlinear/v7_nonlinear_summary.json",
+      "reason": "inner OOF scores were normalized globally instead of by each fitted model"
+    },
+    {
+      "path": "results/v7_nonlinear_group50/v7_nonlinear_summary.json",
+      "reason": "threshold experiment used the superseded global score normalization"
+    },
+    {
+      "path": "results/v7_nonlinear_group80/v7_nonlinear_summary.json",
+      "reason": "threshold experiment used the superseded global score normalization"
+    },
+    {
+      "path": "results/v7_nonlinear_r960/v7_nonlinear_summary.json",
+      "reason": "threshold experiment used the superseded global score normalization"
+    },
+    {
+      "path": "results/v7_nonlinear_r975/v7_nonlinear_summary.json",
+      "reason": "threshold experiment used the superseded global score normalization"
+    }
+  ],
+  "integrity_audit": "results/v7_integrity_audit.json",
+  "reporting_rule": "Use the nested calibrated primary result; do not report training OOF as validation."
+}

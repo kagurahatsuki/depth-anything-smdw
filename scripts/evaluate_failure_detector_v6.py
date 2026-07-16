@@ -38,6 +38,7 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
     optional = {
         "v2": prefixed_columns(frame, "v2"),
         "gradient": prefixed_columns(frame, "gradient"),
+        "dpt": prefixed_columns(frame, "dpt"),
     }
     if optional["v2"]:
         v2_compact = [
@@ -53,9 +54,24 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
         variants["all_tta_gradient"] = sorted(
             variants["all_tta"] + optional["gradient"]
         )
-    if all(optional.values()):
+    if optional["dpt"]:
+        variants["dpt_only"] = sorted(structure + optional["dpt"])
+        variants["all_tta_dpt"] = sorted(variants["all_tta"] + optional["dpt"])
+    if optional["v2"] and optional["gradient"]:
         variants["all_sources"] = sorted(
             variants["all_tta"] + optional["v2"] + optional["gradient"]
+        )
+    if optional["v2"] and optional["dpt"]:
+        variants["v2_dpt"] = sorted(structure + optional["v2"] + optional["dpt"])
+        variants["all_tta_v2_dpt"] = sorted(
+            variants["all_tta"] + optional["v2"] + optional["dpt"]
+        )
+    if all(optional.values()):
+        variants["all_sources_dpt"] = sorted(
+            variants["all_tta"]
+            + optional["v2"]
+            + optional["gradient"]
+            + optional["dpt"]
         )
     for name, columns in variants.items():
         if not columns or any(column not in frame for column in columns):

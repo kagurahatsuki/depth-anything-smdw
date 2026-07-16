@@ -119,6 +119,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-default-reuse", action="store_true")
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--checkpoint-every", type=int, default=25)
+    parser.add_argument(
+        "--limit",
+        type=int,
+        help="Process only the first N manifest rows for a compatibility smoke test.",
+    )
     parser.add_argument("--device", default="auto")
     parser.add_argument("--no-fp16", action="store_true")
     parser.add_argument(
@@ -143,6 +148,10 @@ def main() -> int:
     output_dir = resolve_path(args.output_dir, project_root)
     cache_dir = resolve_path(args.cache_dir, project_root)
     manifest = pd.read_csv(manifest_path)
+    if args.limit is not None:
+        if args.limit < 1:
+            raise ValueError("--limit must be at least 1")
+        manifest = manifest.head(args.limit).copy()
     if manifest["image_path"].duplicated().any():
         raise RuntimeError("Prediction manifest contains duplicate image paths")
 

@@ -42,6 +42,7 @@ def test_secondary_features_are_prefixed_and_finite(tmp_path: Path) -> None:
     assert all(key.startswith("feature_v2_") for key in features)
     assert all(np.isfinite(value) for value in features.values())
     assert row["secondary_model_revision"] == "pinned"
+    assert row["v2_model_revision"] == "pinned"
 
 
 def test_secondary_revision_must_match() -> None:

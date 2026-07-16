@@ -1,0 +1,3306 @@
+{
+  "hist_gradient_boosting/all_tta_v2_dpt/v1_v2_dpt/mean_first": {
+    "summary": {
+      "protocol": "nested_group_cross_validation",
+      "family": "hist_gradient_boosting",
+      "profile": "mean_first",
+      "feature_count": 98,
+      "features": [
+        "feature_blur_consistency_nmae",
+        "feature_blur_consistency_spearman",
+        "feature_blur_local_rank_mean",
+        "feature_blur_local_rank_min",
+        "feature_blur_local_rank_p10",
+        "feature_blur_residual_mean",
+        "feature_blur_residual_p50",
+        "feature_blur_residual_p90",
+        "feature_blur_residual_p95",
+        "feature_blur_residual_p99",
+        "feature_blur_residual_top05_mean",
+        "feature_blur_tile_mean_max",
+        "feature_blur_tile_mean_p90",
+        "feature_blur_tile_mean_std",
+        "feature_dpt_consistency_nmae",
+        "feature_dpt_consistency_spearman",
+        "feature_dpt_local_rank_mean",
+        "feature_dpt_local_rank_min",
+        "feature_dpt_local_rank_p10",
+        "feature_dpt_residual_mean",
+        "feature_dpt_residual_p50",
+        "feature_dpt_residual_p90",
+        "feature_dpt_residual_p95",
+        "feature_dpt_residual_p99",
+        "feature_dpt_residual_top05_mean",
+        "feature_dpt_tile_mean_max",
+        "feature_dpt_tile_mean_p90",
+        "feature_dpt_tile_mean_std",
+        "feature_flip_consistency_nmae",
+        "feature_flip_consistency_spearman",
+        "feature_flip_local_rank_mean",
+        "feature_flip_local_rank_min",
+        "feature_flip_local_rank_p10",
+        "feature_flip_residual_mean",
+        "feature_flip_residual_p50",
+        "feature_flip_residual_p90",
+        "feature_flip_residual_p95",
+        "feature_flip_residual_p99",
+        "feature_flip_residual_top05_mean",
+        "feature_flip_tile_mean_max",
+        "feature_flip_tile_mean_p90",
+        "feature_flip_tile_mean_std",
+        "feature_gamma_consistency_nmae",
+        "feature_gamma_consistency_spearman",
+        "feature_gamma_local_rank_mean",
+        "feature_gamma_local_rank_min",
+        "feature_gamma_local_rank_p10",
+        "feature_gamma_residual_mean",
+        "feature_gamma_residual_p50",
+        "feature_gamma_residual_p90",
+        "feature_gamma_residual_p95",
+        "feature_gamma_residual_p99",
+        "feature_gamma_residual_top05_mean",
+        "feature_gamma_tile_mean_max",
+        "feature_gamma_tile_mean_p90",
+        "feature_gamma_tile_mean_std",
+        "feature_resample_consistency_nmae",
+        "feature_resample_consistency_spearman",
+        "feature_resample_local_rank_mean",
+        "feature_resample_local_rank_min",
+        "feature_resample_local_rank_p10",
+        "feature_resample_residual_mean",
+        "feature_resample_residual_p50",
+        "feature_resample_residual_p90",
+        "feature_resample_residual_p95",
+        "feature_resample_residual_p99",
+        "feature_resample_residual_top05_mean",
+        "feature_resample_tile_mean_max",
+        "feature_resample_tile_mean_p90",
+        "feature_resample_tile_mean_std",
+        "feature_structure_brightness_mean",
+        "feature_structure_brightness_std",
+        "feature_structure_depth_gradient_p90",
+        "feature_structure_depth_gradient_p99",
+        "feature_structure_edge_mismatch_mean",
+        "feature_structure_edge_mismatch_p95",
+        "feature_structure_edge_tile_mean_max",
+        "feature_structure_edge_tile_mean_p90",
+        "feature_structure_edge_tile_mean_std",
+        "feature_structure_laplacian_variance",
+        "feature_structure_missing_depth_edge_ratio",
+        "feature_structure_rgb_depth_edge_correlation",
+        "feature_structure_rgb_edge_density",
+        "feature_structure_saturation_mean",
+        "feature_v2_consistency_nmae",
+        "feature_v2_consistency_spearman",
+        "feature_v2_local_rank_mean",
+        "feature_v2_local_rank_min",
+        "feature_v2_local_rank_p10",
+        "feature_v2_residual_mean",
+        "feature_v2_residual_p50",
+        "feature_v2_residual_p90",
+        "feature_v2_residual_p95",
+        "feature_v2_residual_p99",
+        "feature_v2_residual_top05_mean",
+        "feature_v2_tile_mean_max",
+        "feature_v2_tile_mean_p90",
+        "feature_v2_tile_mean_std"
+      ],
+      "candidate_models": [
+        "v1",
+        "v2",
+        "dpt"
+      ],
+      "quality_columns": {
+        "v1": "quality_v1",
+        "v2": "quality_v2",
+        "dpt": "quality_dpt"
+      },
+      "outer_splits": 5,
+      "inner_splits": 4,
+      "ordinal_threshold": 0.8,
+      "selected": {
+        "samples": 771.0,
+        "mean_ordinal_accuracy": 0.9016316921335631,
+        "median_ordinal_accuracy": 0.93125,
+        "high_error_samples": 117.0,
+        "high_error_rate": 0.1517509727626459,
+        "mean_gain_vs_first_model": 0.0017170071335927354,
+        "high_error_reduction_vs_first_model": 1.0,
+        "first_model_failures_recovered": 6.0,
+        "new_failures_vs_first_model": 5.0,
+        "switches_from_first_model": 278.0,
+        "selection_counts": {
+          "v1": 493.0,
+          "v2": 205.0,
+          "dpt": 73.0
+        }
+      },
+      "baselines": {
+        "v1": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8999146849999704,
+          "median_ordinal_accuracy": 0.93225,
+          "high_error_samples": 118.0,
+          "high_error_rate": 0.15304798962386512
+        },
+        "v2": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8985452041263279,
+          "median_ordinal_accuracy": 0.932625,
+          "high_error_samples": 112.0,
+          "high_error_rate": 0.14526588845654995
+        },
+        "dpt": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8831888186925836,
+          "median_ordinal_accuracy": 0.9110569410588162,
+          "high_error_samples": 136.0,
+          "high_error_rate": 0.17639429312581065
+        }
+      },
+      "oracle": {
+        "samples": 771.0,
+        "mean_ordinal_accuracy": 0.9124489816879363,
+        "median_ordinal_accuracy": 0.938,
+        "high_error_samples": 92.0,
+        "high_error_rate": 0.11932555123216602
+      },
+      "per_outer_fold": {
+        "0": {
+          "samples": 171.0,
+          "mean_ordinal_accuracy": 0.9119009502923974,
+          "median_ordinal_accuracy": 0.948625,
+          "high_error_samples": 24.0,
+          "high_error_rate": 0.14035087719298245,
+          "mean_gain_vs_first_model": 0.002026315789473683,
+          "high_error_reduction_vs_first_model": 0.0,
+          "first_model_failures_recovered": 1.0,
+          "new_failures_vs_first_model": 1.0,
+          "switches_from_first_model": 14.0,
+          "selection_counts": {
+            "v1": 157.0,
+            "v2": 0.0,
+            "dpt": 14.0
+          }
+        },
+        "1": {
+          "samples": 155.0,
+          "mean_ordinal_accuracy": 0.9122503449308323,
+          "median_ordinal_accuracy": 0.9545625,
+          "high_error_samples": 23.0,
+          "high_error_rate": 0.14838709677419354,
+          "mean_gain_vs_first_model": 0.002483064516129031,
+          "high_error_reduction_vs_first_model": 1.0,
+          "first_model_failures_recovered": 2.0,
+          "new_failures_vs_first_model": 1.0,
+          "switches_from_first_model": 68.0,
+          "selection_counts": {
+            "v1": 87.0,
+            "v2": 55.0,
+            "dpt": 13.0
+          }
+        },
+        "2": {
+          "samples": 134.0,
+          "mean_ordinal_accuracy": 0.8770457089552238,
+          "median_ordinal_accuracy": 0.91215625,
+          "high_error_samples": 26.0,
+          "high_error_rate": 0.19402985074626866,
+          "mean_gain_vs_first_model": 0.0047341417910447756,
+          "high_error_reduction_vs_first_model": -2.0,
+          "first_model_failures_recovered": 0.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 33.0,
+          "selection_counts": {
+            "v1": 101.0,
+            "v2": 6.0,
+            "dpt": 27.0
+          }
+        },
+        "3": {
+          "samples": 173.0,
+          "mean_ordinal_accuracy": 0.9068886339355747,
+          "median_ordinal_accuracy": 0.928625,
+          "high_error_samples": 20.0,
+          "high_error_rate": 0.11560693641618497,
+          "mean_gain_vs_first_model": -0.0012218208092485562,
+          "high_error_reduction_vs_first_model": 2.0,
+          "first_model_failures_recovered": 3.0,
+          "new_failures_vs_first_model": 1.0,
+          "switches_from_first_model": 144.0,
+          "selection_counts": {
+            "v1": 29.0,
+            "v2": 142.0,
+            "dpt": 2.0
+          }
+        },
+        "4": {
+          "samples": 138.0,
+          "mean_ordinal_accuracy": 0.8942631159408967,
+          "median_ordinal_accuracy": 0.92453125,
+          "high_error_samples": 24.0,
+          "high_error_rate": 0.17391304347826086,
+          "mean_gain_vs_first_model": 0.00122780797101449,
+          "high_error_reduction_vs_first_model": 0.0,
+          "first_model_failures_recovered": 0.0,
+          "new_failures_vs_first_model": 0.0,
+          "switches_from_first_model": 19.0,
+          "selection_counts": {
+            "v1": 119.0,
+            "v2": 2.0,
+            "dpt": 17.0
+          }
+        }
+      }
+    },
+    "folds": [
+      {
+        "outer_fold": 0,
+        "test_groups": [
+          "diode/indoors/scene_00019/scan_00183",
+          "diode/indoors/scene_00021/scan_00191",
+          "diode/outdoor/scene_00022/scan_00196",
+          "diode/outdoor/scene_00023/scan_00198"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": -0.04,
+          "dpt": -0.04
+        },
+        "inner_routing_metrics": {
+          "samples": 600.0,
+          "mean_ordinal_accuracy": 0.8990690160582953,
+          "median_ordinal_accuracy": 0.92815625,
+          "high_error_samples": 94.0,
+          "high_error_rate": 0.15666666666666668,
+          "mean_gain_vs_first_model": 0.0019929166666666663,
+          "high_error_reduction_vs_first_model": 0.0,
+          "first_model_failures_recovered": 4.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 63.0,
+          "selection_counts": {
+            "v1": 537.0,
+            "v2": 10.0,
+            "dpt": 53.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8980831827249619,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.0010070833333333334,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 48.0,
+              "selection_counts": {
+                "v1": 552.0,
+                "v2": 6.0,
+                "dpt": 42.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8983499535582954,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.0012738541666666662,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 40.0,
+              "selection_counts": {
+                "v1": 560.0,
+                "v2": 10.0,
+                "dpt": 30.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8988982868916287,
+              "median_ordinal_accuracy": 0.928125,
+              "high_error_samples": 96.0,
+              "high_error_rate": 0.16,
+              "mean_gain_vs_first_model": 0.0018221874999999998,
+              "high_error_reduction_vs_first_model": -2.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 77.0,
+              "selection_counts": {
+                "v1": 523.0,
+                "v2": 7.0,
+                "dpt": 70.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8981877660582953,
+              "median_ordinal_accuracy": 0.9276562500000001,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.15833333333333333,
+              "mean_gain_vs_first_model": 0.0011116666666666655,
+              "high_error_reduction_vs_first_model": -1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 66.0,
+              "selection_counts": {
+                "v1": 534.0,
+                "v2": 3.0,
+                "dpt": 63.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8987483910582953,
+              "median_ordinal_accuracy": 0.92815625,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.15833333333333333,
+              "mean_gain_vs_first_model": 0.0016722916666666661,
+              "high_error_reduction_vs_first_model": -1.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 82.0,
+              "selection_counts": {
+                "v1": 518.0,
+                "v2": 6.0,
+                "dpt": 76.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8985399535582953,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.0014638541666666658,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 44.0,
+              "selection_counts": {
+                "v1": 556.0,
+                "v2": 13.0,
+                "dpt": 31.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8990690160582953,
+              "median_ordinal_accuracy": 0.92815625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15666666666666668,
+              "mean_gain_vs_first_model": 0.0019929166666666663,
+              "high_error_reduction_vs_first_model": 0.0,
+              "first_model_failures_recovered": 4.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 63.0,
+              "selection_counts": {
+                "v1": 537.0,
+                "v2": 10.0,
+                "dpt": 53.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8985232868916286,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.001447187499999999,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 47.0,
+              "selection_counts": {
+                "v1": 553.0,
+                "v2": 8.0,
+                "dpt": 39.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 1,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00186",
+          "diode/indoors/scene_00021/scan_00192",
+          "diode/outdoor/scene_00022/scan_00194",
+          "diode/outdoor/scene_00023/scan_00199"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 20
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": 0.0,
+          "dpt": -0.02
+        },
+        "inner_routing_metrics": {
+          "samples": 616.0,
+          "mean_ordinal_accuracy": 0.9016876728623663,
+          "median_ordinal_accuracy": 0.9277500000000001,
+          "high_error_samples": 87.0,
+          "high_error_rate": 0.14123376623376624,
+          "mean_gain_vs_first_model": 0.004252131189155083,
+          "high_error_reduction_vs_first_model": 7.0,
+          "first_model_failures_recovered": 11.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 303.0,
+          "selection_counts": {
+            "v1": 313.0,
+            "v2": 238.0,
+            "dpt": 65.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9009935773874971,
+              "median_ordinal_accuracy": 0.92815625,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.1461038961038961,
+              "mean_gain_vs_first_model": 0.0035580357142857132,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 85.0,
+              "selection_counts": {
+                "v1": 531.0,
+                "v2": 40.0,
+                "dpt": 45.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9004296569329515,
+              "median_ordinal_accuracy": 0.92853125,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.15422077922077923,
+              "mean_gain_vs_first_model": 0.0029941152597402583,
+              "high_error_reduction_vs_first_model": -1.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 7.0,
+              "switches_from_first_model": 128.0,
+              "selection_counts": {
+                "v1": 488.0,
+                "v2": 7.0,
+                "dpt": 121.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9005872316910737,
+              "median_ordinal_accuracy": 0.92834375,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.1444805194805195,
+              "mean_gain_vs_first_model": 0.003151690017862317,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 116.0,
+              "selection_counts": {
+                "v1": 500.0,
+                "v2": 83.0,
+                "dpt": 33.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9016876728623663,
+              "median_ordinal_accuracy": 0.9277500000000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.004252131189155083,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 303.0,
+              "selection_counts": {
+                "v1": 313.0,
+                "v2": 238.0,
+                "dpt": 65.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9000814426472373,
+              "median_ordinal_accuracy": 0.9280312500000001,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.15422077922077923,
+              "mean_gain_vs_first_model": 0.002645900974025973,
+              "high_error_reduction_vs_first_model": -1.0,
+              "first_model_failures_recovered": 1.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 54.0,
+              "selection_counts": {
+                "v1": 562.0,
+                "v2": 17.0,
+                "dpt": 37.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9012674207316529,
+              "median_ordinal_accuracy": 0.92815625,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.14772727272727273,
+              "mean_gain_vs_first_model": 0.0038318790584415574,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 94.0,
+              "selection_counts": {
+                "v1": 522.0,
+                "v2": 55.0,
+                "dpt": 39.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.900493679355873,
+              "median_ordinal_accuracy": 0.9276562500000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.00305813768266158,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 313.0,
+              "selection_counts": {
+                "v1": 303.0,
+                "v2": 278.0,
+                "dpt": 35.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9011195925052236,
+              "median_ordinal_accuracy": 0.9277187499999999,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.1444805194805195,
+              "mean_gain_vs_first_model": 0.0036840508320122277,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 340.0,
+              "selection_counts": {
+                "v1": 276.0,
+                "v2": 241.0,
+                "dpt": 99.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 2,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00185",
+          "diode/indoors/scene_00021/scan_00190",
+          "diode/outdoor/scene_00024/scan_00201",
+          "diode/outdoor/scene_00024/scan_00202"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": -0.02,
+          "dpt": -0.01
+        },
+        "inner_routing_metrics": {
+          "samples": 637.0,
+          "mean_ordinal_accuracy": 0.9096280959732764,
+          "median_ordinal_accuracy": 0.93675,
+          "high_error_samples": 84.0,
+          "high_error_rate": 0.13186813186813187,
+          "mean_gain_vs_first_model": 0.003906789638932496,
+          "high_error_reduction_vs_first_model": 10.0,
+          "first_model_failures_recovered": 12.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 125.0,
+          "selection_counts": {
+            "v1": 512.0,
+            "v2": 23.0,
+            "dpt": 102.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9096280959732764,
+              "median_ordinal_accuracy": 0.93675,
+              "high_error_samples": 84.0,
+              "high_error_rate": 0.13186813186813187,
+              "mean_gain_vs_first_model": 0.003906789638932496,
+              "high_error_reduction_vs_first_model": 10.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 125.0,
+              "selection_counts": {
+                "v1": 512.0,
+                "v2": 23.0,
+                "dpt": 102.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9090363634199371,
+              "median_ordinal_accuracy": 0.936875,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.13814756671899528,
+              "mean_gain_vs_first_model": 0.0033150570855929656,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 520.0,
+              "selection_counts": {
+                "v1": 117.0,
+                "v2": 459.0,
+                "dpt": 61.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9096244656750035,
+              "median_ordinal_accuracy": 0.937625,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.141287284144427,
+              "mean_gain_vs_first_model": 0.0039031593406593412,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 95.0,
+              "selection_counts": {
+                "v1": 542.0,
+                "v2": 37.0,
+                "dpt": 58.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9088296265855214,
+              "median_ordinal_accuracy": 0.9383125,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.14442700156985872,
+              "mean_gain_vs_first_model": 0.0031083202511773935,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 102.0,
+              "selection_counts": {
+                "v1": 535.0,
+                "v2": 34.0,
+                "dpt": 68.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9083177545290064,
+              "median_ordinal_accuracy": 0.9369375,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.13971742543171115,
+              "mean_gain_vs_first_model": 0.00259644819466248,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 129.0,
+              "selection_counts": {
+                "v1": 508.0,
+                "v2": 32.0,
+                "dpt": 97.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9084291163814399,
+              "median_ordinal_accuracy": 0.93725,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.14285714285714285,
+              "mean_gain_vs_first_model": 0.002707810047095762,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 195.0,
+              "selection_counts": {
+                "v1": 442.0,
+                "v2": 92.0,
+                "dpt": 103.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.02
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9084422721842995,
+              "median_ordinal_accuracy": 0.936875,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.13814756671899528,
+              "mean_gain_vs_first_model": 0.002720965849955496,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 631.0,
+              "selection_counts": {
+                "v1": 6.0,
+                "v2": 558.0,
+                "dpt": 73.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9081478173233551,
+              "median_ordinal_accuracy": 0.93675,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.141287284144427,
+              "mean_gain_vs_first_model": 0.002426510989010989,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 83.0,
+              "selection_counts": {
+                "v1": 554.0,
+                "v2": 52.0,
+                "dpt": 31.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 3,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00184",
+          "diode/indoors/scene_00020/scan_00187",
+          "diode/outdoor/scene_00022/scan_00195",
+          "diode/outdoor/scene_00022/scan_00197"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": 0.01,
+          "dpt": -0.02
+        },
+        "inner_routing_metrics": {
+          "samples": 598.0,
+          "mean_ordinal_accuracy": 0.9011136959189654,
+          "median_ordinal_accuracy": 0.93440625,
+          "high_error_samples": 94.0,
+          "high_error_rate": 0.15719063545150502,
+          "mean_gain_vs_first_model": 0.0035700279187599717,
+          "high_error_reduction_vs_first_model": 2.0,
+          "first_model_failures_recovered": 6.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 458.0,
+          "selection_counts": {
+            "v1": 140.0,
+            "v2": 409.0,
+            "dpt": 49.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9010270506298365,
+              "median_ordinal_accuracy": 0.93440625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.15551839464882944,
+              "mean_gain_vs_first_model": 0.0034833826296313225,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 502.0,
+              "selection_counts": {
+                "v1": 96.0,
+                "v2": 405.0,
+                "dpt": 97.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9002715113321778,
+              "median_ordinal_accuracy": 0.93459375,
+              "high_error_samples": 96.0,
+              "high_error_rate": 0.1605351170568562,
+              "mean_gain_vs_first_model": 0.0027278433319724593,
+              "high_error_reduction_vs_first_model": 0.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 7.0,
+              "switches_from_first_model": 488.0,
+              "selection_counts": {
+                "v1": 110.0,
+                "v2": 419.0,
+                "dpt": 69.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9004226424072596,
+              "median_ordinal_accuracy": 0.93475,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15384615384615385,
+              "mean_gain_vs_first_model": 0.002878974407054285,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 8.0,
+              "switches_from_first_model": 593.0,
+              "selection_counts": {
+                "v1": 5.0,
+                "v2": 400.0,
+                "dpt": 193.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9004789760192998,
+              "median_ordinal_accuracy": 0.9341875,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.15551839464882944,
+              "mean_gain_vs_first_model": 0.0029353080190944202,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 8.0,
+              "switches_from_first_model": 590.0,
+              "selection_counts": {
+                "v1": 8.0,
+                "v2": 413.0,
+                "dpt": 177.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9003611847226135,
+              "median_ordinal_accuracy": 0.9333750000000001,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15719063545150502,
+              "mean_gain_vs_first_model": 0.0028175167224080274,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 4.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 54.0,
+              "selection_counts": {
+                "v1": 544.0,
+                "v2": 21.0,
+                "dpt": 33.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.02,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9000509845763248,
+              "median_ordinal_accuracy": 0.9348125,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.1588628762541806,
+              "mean_gain_vs_first_model": 0.0025073165761196176,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 543.0,
+              "selection_counts": {
+                "v1": 55.0,
+                "v2": 458.0,
+                "dpt": 85.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9011136959189654,
+              "median_ordinal_accuracy": 0.93440625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15719063545150502,
+              "mean_gain_vs_first_model": 0.0035700279187599717,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 458.0,
+              "selection_counts": {
+                "v1": 140.0,
+                "v2": 409.0,
+                "dpt": 49.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.02,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.900549210133012,
+              "median_ordinal_accuracy": 0.93440625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15719063545150502,
+              "mean_gain_vs_first_model": 0.0030055421328067933,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 544.0,
+              "selection_counts": {
+                "v1": 54.0,
+                "v2": 475.0,
+                "dpt": 69.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 4,
+        "test_groups": [
+          "diode/indoors/scene_00021/scan_00188",
+          "diode/indoors/scene_00021/scan_00189",
+          "diode/outdoor/scene_00022/scan_00193",
+          "diode/outdoor/scene_00023/scan_00200"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 20
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": -0.04,
+          "dpt": -0.02
+        },
+        "inner_routing_metrics": {
+          "samples": 633.0,
+          "mean_ordinal_accuracy": 0.9050983998975253,
+          "median_ordinal_accuracy": 0.932875,
+          "high_error_samples": 92.0,
+          "high_error_rate": 0.14533965244865718,
+          "mean_gain_vs_first_model": 0.00368394549763033,
+          "high_error_reduction_vs_first_model": 2.0,
+          "first_model_failures_recovered": 5.0,
+          "new_failures_vs_first_model": 3.0,
+          "switches_from_first_model": 81.0,
+          "selection_counts": {
+            "v1": 552.0,
+            "v2": 7.0,
+            "dpt": 74.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9045027245420749,
+              "median_ordinal_accuracy": 0.93275,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.14375987361769352,
+              "mean_gain_vs_first_model": 0.003088270142180094,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 86.0,
+              "selection_counts": {
+                "v1": 547.0,
+                "v2": 3.0,
+                "dpt": 83.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9050983998975253,
+              "median_ordinal_accuracy": 0.932875,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.14533965244865718,
+              "mean_gain_vs_first_model": 0.00368394549763033,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 81.0,
+              "selection_counts": {
+                "v1": 552.0,
+                "v2": 7.0,
+                "dpt": 74.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9042688185389155,
+              "median_ordinal_accuracy": 0.9335625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.1484992101105845,
+              "mean_gain_vs_first_model": 0.002854364139020536,
+              "high_error_reduction_vs_first_model": 0.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 84.0,
+              "selection_counts": {
+                "v1": 549.0,
+                "v2": 10.0,
+                "dpt": 74.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9047353469749343,
+              "median_ordinal_accuracy": 0.93275,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.14218009478672985,
+              "mean_gain_vs_first_model": 0.0033208925750394932,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 91.0,
+              "selection_counts": {
+                "v1": 542.0,
+                "v2": 6.0,
+                "dpt": 85.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9048489923145869,
+              "median_ordinal_accuracy": 0.9335625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.1484992101105845,
+              "mean_gain_vs_first_model": 0.003434537914691941,
+              "high_error_reduction_vs_first_model": 0.0,
+              "first_model_failures_recovered": 4.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 104.0,
+              "selection_counts": {
+                "v1": 529.0,
+                "v2": 12.0,
+                "dpt": 92.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9049539488706688,
+              "median_ordinal_accuracy": 0.933625,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.14533965244865718,
+              "mean_gain_vs_first_model": 0.0035394944707740914,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 48.0,
+              "selection_counts": {
+                "v1": 585.0,
+                "v2": 10.0,
+                "dpt": 38.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9049632300713009,
+              "median_ordinal_accuracy": 0.93275,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.14533965244865718,
+              "mean_gain_vs_first_model": 0.0035487756714060016,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 145.0,
+              "selection_counts": {
+                "v1": 488.0,
+                "v2": 14.0,
+                "dpt": 131.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9049547387600845,
+              "median_ordinal_accuracy": 0.932875,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.14218009478672985,
+              "mean_gain_vs_first_model": 0.003540284360189572,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 131.0,
+              "selection_counts": {
+                "v1": 502.0,
+                "v2": 12.0,
+                "dpt": 119.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hist_gradient_boosting/all_tta_v2_dpt/v1_v2_dpt/error_first": {
+    "summary": {
+      "protocol": "nested_group_cross_validation",
+      "family": "hist_gradient_boosting",
+      "profile": "error_first",
+      "feature_count": 98,
+      "features": [
+        "feature_blur_consistency_nmae",
+        "feature_blur_consistency_spearman",
+        "feature_blur_local_rank_mean",
+        "feature_blur_local_rank_min",
+        "feature_blur_local_rank_p10",
+        "feature_blur_residual_mean",
+        "feature_blur_residual_p50",
+        "feature_blur_residual_p90",
+        "feature_blur_residual_p95",
+        "feature_blur_residual_p99",
+        "feature_blur_residual_top05_mean",
+        "feature_blur_tile_mean_max",
+        "feature_blur_tile_mean_p90",
+        "feature_blur_tile_mean_std",
+        "feature_dpt_consistency_nmae",
+        "feature_dpt_consistency_spearman",
+        "feature_dpt_local_rank_mean",
+        "feature_dpt_local_rank_min",
+        "feature_dpt_local_rank_p10",
+        "feature_dpt_residual_mean",
+        "feature_dpt_residual_p50",
+        "feature_dpt_residual_p90",
+        "feature_dpt_residual_p95",
+        "feature_dpt_residual_p99",
+        "feature_dpt_residual_top05_mean",
+        "feature_dpt_tile_mean_max",
+        "feature_dpt_tile_mean_p90",
+        "feature_dpt_tile_mean_std",
+        "feature_flip_consistency_nmae",
+        "feature_flip_consistency_spearman",
+        "feature_flip_local_rank_mean",
+        "feature_flip_local_rank_min",
+        "feature_flip_local_rank_p10",
+        "feature_flip_residual_mean",
+        "feature_flip_residual_p50",
+        "feature_flip_residual_p90",
+        "feature_flip_residual_p95",
+        "feature_flip_residual_p99",
+        "feature_flip_residual_top05_mean",
+        "feature_flip_tile_mean_max",
+        "feature_flip_tile_mean_p90",
+        "feature_flip_tile_mean_std",
+        "feature_gamma_consistency_nmae",
+        "feature_gamma_consistency_spearman",
+        "feature_gamma_local_rank_mean",
+        "feature_gamma_local_rank_min",
+        "feature_gamma_local_rank_p10",
+        "feature_gamma_residual_mean",
+        "feature_gamma_residual_p50",
+        "feature_gamma_residual_p90",
+        "feature_gamma_residual_p95",
+        "feature_gamma_residual_p99",
+        "feature_gamma_residual_top05_mean",
+        "feature_gamma_tile_mean_max",
+        "feature_gamma_tile_mean_p90",
+        "feature_gamma_tile_mean_std",
+        "feature_resample_consistency_nmae",
+        "feature_resample_consistency_spearman",
+        "feature_resample_local_rank_mean",
+        "feature_resample_local_rank_min",
+        "feature_resample_local_rank_p10",
+        "feature_resample_residual_mean",
+        "feature_resample_residual_p50",
+        "feature_resample_residual_p90",
+        "feature_resample_residual_p95",
+        "feature_resample_residual_p99",
+        "feature_resample_residual_top05_mean",
+        "feature_resample_tile_mean_max",
+        "feature_resample_tile_mean_p90",
+        "feature_resample_tile_mean_std",
+        "feature_structure_brightness_mean",
+        "feature_structure_brightness_std",
+        "feature_structure_depth_gradient_p90",
+        "feature_structure_depth_gradient_p99",
+        "feature_structure_edge_mismatch_mean",
+        "feature_structure_edge_mismatch_p95",
+        "feature_structure_edge_tile_mean_max",
+        "feature_structure_edge_tile_mean_p90",
+        "feature_structure_edge_tile_mean_std",
+        "feature_structure_laplacian_variance",
+        "feature_structure_missing_depth_edge_ratio",
+        "feature_structure_rgb_depth_edge_correlation",
+        "feature_structure_rgb_edge_density",
+        "feature_structure_saturation_mean",
+        "feature_v2_consistency_nmae",
+        "feature_v2_consistency_spearman",
+        "feature_v2_local_rank_mean",
+        "feature_v2_local_rank_min",
+        "feature_v2_local_rank_p10",
+        "feature_v2_residual_mean",
+        "feature_v2_residual_p50",
+        "feature_v2_residual_p90",
+        "feature_v2_residual_p95",
+        "feature_v2_residual_p99",
+        "feature_v2_residual_top05_mean",
+        "feature_v2_tile_mean_max",
+        "feature_v2_tile_mean_p90",
+        "feature_v2_tile_mean_std"
+      ],
+      "candidate_models": [
+        "v1",
+        "v2",
+        "dpt"
+      ],
+      "quality_columns": {
+        "v1": "quality_v1",
+        "v2": "quality_v2",
+        "dpt": "quality_dpt"
+      },
+      "outer_splits": 5,
+      "inner_splits": 4,
+      "ordinal_threshold": 0.8,
+      "selected": {
+        "samples": 771.0,
+        "mean_ordinal_accuracy": 0.9022688516666372,
+        "median_ordinal_accuracy": 0.93125,
+        "high_error_samples": 119.0,
+        "high_error_rate": 0.1543450064850843,
+        "mean_gain_vs_first_model": 0.0023541666666666654,
+        "high_error_reduction_vs_first_model": -1.0,
+        "first_model_failures_recovered": 6.0,
+        "new_failures_vs_first_model": 7.0,
+        "switches_from_first_model": 348.0,
+        "selection_counts": {
+          "v1": 423.0,
+          "v2": 257.0,
+          "dpt": 91.0
+        }
+      },
+      "baselines": {
+        "v1": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8999146849999704,
+          "median_ordinal_accuracy": 0.93225,
+          "high_error_samples": 118.0,
+          "high_error_rate": 0.15304798962386512
+        },
+        "v2": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8985452041263279,
+          "median_ordinal_accuracy": 0.932625,
+          "high_error_samples": 112.0,
+          "high_error_rate": 0.14526588845654995
+        },
+        "dpt": {
+          "samples": 771.0,
+          "mean_ordinal_accuracy": 0.8831888186925836,
+          "median_ordinal_accuracy": 0.9110569410588162,
+          "high_error_samples": 136.0,
+          "high_error_rate": 0.17639429312581065
+        }
+      },
+      "oracle": {
+        "samples": 771.0,
+        "mean_ordinal_accuracy": 0.9124489816879363,
+        "median_ordinal_accuracy": 0.938,
+        "high_error_samples": 92.0,
+        "high_error_rate": 0.11932555123216602
+      },
+      "per_outer_fold": {
+        "0": {
+          "samples": 171.0,
+          "mean_ordinal_accuracy": 0.9140091374269005,
+          "median_ordinal_accuracy": 0.948625,
+          "high_error_samples": 24.0,
+          "high_error_rate": 0.14035087719298245,
+          "mean_gain_vs_first_model": 0.004134502923976604,
+          "high_error_reduction_vs_first_model": 0.0,
+          "first_model_failures_recovered": 2.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 30.0,
+          "selection_counts": {
+            "v1": 141.0,
+            "v2": 16.0,
+            "dpt": 14.0
+          }
+        },
+        "1": {
+          "samples": 155.0,
+          "mean_ordinal_accuracy": 0.9122503449308323,
+          "median_ordinal_accuracy": 0.9545625,
+          "high_error_samples": 23.0,
+          "high_error_rate": 0.14838709677419354,
+          "mean_gain_vs_first_model": 0.002483064516129031,
+          "high_error_reduction_vs_first_model": 1.0,
+          "first_model_failures_recovered": 2.0,
+          "new_failures_vs_first_model": 1.0,
+          "switches_from_first_model": 68.0,
+          "selection_counts": {
+            "v1": 87.0,
+            "v2": 55.0,
+            "dpt": 13.0
+          }
+        },
+        "2": {
+          "samples": 134.0,
+          "mean_ordinal_accuracy": 0.8771557835820895,
+          "median_ordinal_accuracy": 0.9116562500000001,
+          "high_error_samples": 26.0,
+          "high_error_rate": 0.19402985074626866,
+          "mean_gain_vs_first_model": 0.004844216417910447,
+          "high_error_reduction_vs_first_model": -2.0,
+          "first_model_failures_recovered": 0.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 31.0,
+          "selection_counts": {
+            "v1": 103.0,
+            "v2": 2.0,
+            "dpt": 29.0
+          }
+        },
+        "3": {
+          "samples": 173.0,
+          "mean_ordinal_accuracy": 0.9066686194847077,
+          "median_ordinal_accuracy": 0.9278125,
+          "high_error_samples": 24.0,
+          "high_error_rate": 0.13872832369942195,
+          "mean_gain_vs_first_model": -0.0014418352601156042,
+          "high_error_reduction_vs_first_model": -2.0,
+          "first_model_failures_recovered": 0.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 143.0,
+          "selection_counts": {
+            "v1": 30.0,
+            "v2": 135.0,
+            "dpt": 8.0
+          }
+        },
+        "4": {
+          "samples": 138.0,
+          "mean_ordinal_accuracy": 0.8953795108684328,
+          "median_ordinal_accuracy": 0.9259062499999999,
+          "high_error_samples": 22.0,
+          "high_error_rate": 0.15942028985507245,
+          "mean_gain_vs_first_model": 0.002344202898550722,
+          "high_error_reduction_vs_first_model": 2.0,
+          "first_model_failures_recovered": 2.0,
+          "new_failures_vs_first_model": 0.0,
+          "switches_from_first_model": 76.0,
+          "selection_counts": {
+            "v1": 62.0,
+            "v2": 49.0,
+            "dpt": 27.0
+          }
+        }
+      }
+    },
+    "folds": [
+      {
+        "outer_fold": 0,
+        "test_groups": [
+          "diode/indoors/scene_00019/scan_00183",
+          "diode/indoors/scene_00021/scan_00191",
+          "diode/outdoor/scene_00022/scan_00196",
+          "diode/outdoor/scene_00023/scan_00198"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": -0.01,
+          "dpt": -0.04
+        },
+        "inner_routing_metrics": {
+          "samples": 600.0,
+          "mean_ordinal_accuracy": 0.8981768285582954,
+          "median_ordinal_accuracy": 0.9280625,
+          "high_error_samples": 91.0,
+          "high_error_rate": 0.15166666666666667,
+          "mean_gain_vs_first_model": 0.0011007291666666663,
+          "high_error_reduction_vs_first_model": 3.0,
+          "first_model_failures_recovered": 5.0,
+          "new_failures_vs_first_model": 2.0,
+          "switches_from_first_model": 123.0,
+          "selection_counts": {
+            "v1": 477.0,
+            "v2": 88.0,
+            "dpt": 35.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.897683705863127,
+              "median_ordinal_accuracy": 0.92703125,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.15166666666666667,
+              "mean_gain_vs_first_model": 0.0006076064714982176,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 0.0,
+              "switches_from_first_model": 287.0,
+              "selection_counts": {
+                "v1": 313.0,
+                "v2": 255.0,
+                "dpt": 32.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8975373522173261,
+              "median_ordinal_accuracy": 0.9281874999999999,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15333333333333332,
+              "mean_gain_vs_first_model": 0.0004612528256974391,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 266.0,
+              "selection_counts": {
+                "v1": 334.0,
+                "v2": 206.0,
+                "dpt": 60.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8981768285582954,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.15166666666666667,
+              "mean_gain_vs_first_model": 0.0011007291666666663,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 123.0,
+              "selection_counts": {
+                "v1": 477.0,
+                "v2": 88.0,
+                "dpt": 35.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8975654743916287,
+              "median_ordinal_accuracy": 0.92696875,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.0004893749999999993,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 3.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 124.0,
+              "selection_counts": {
+                "v1": 476.0,
+                "v2": 67.0,
+                "dpt": 57.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.02
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8974909980506596,
+              "median_ordinal_accuracy": 0.9280312500000001,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.15166666666666667,
+              "mean_gain_vs_first_model": 0.00041489865903077025,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 8.0,
+              "switches_from_first_model": 584.0,
+              "selection_counts": {
+                "v1": 16.0,
+                "v2": 491.0,
+                "dpt": 93.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8985399535582953,
+              "median_ordinal_accuracy": 0.9280625,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.155,
+              "mean_gain_vs_first_model": 0.0014638541666666658,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 2.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 44.0,
+              "selection_counts": {
+                "v1": 556.0,
+                "v2": 13.0,
+                "dpt": 31.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8951093313839927,
+              "median_ordinal_accuracy": 0.9281874999999999,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15333333333333332,
+              "mean_gain_vs_first_model": -0.0019667680076358948,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 580.0,
+              "selection_counts": {
+                "v1": 20.0,
+                "v2": 561.0,
+                "dpt": 19.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 600.0,
+              "mean_ordinal_accuracy": 0.8973526618916288,
+              "median_ordinal_accuracy": 0.9281874999999999,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15333333333333332,
+              "mean_gain_vs_first_model": 0.0002765624999999984,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 6.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 436.0,
+              "selection_counts": {
+                "v1": 164.0,
+                "v2": 404.0,
+                "dpt": 32.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 1,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00186",
+          "diode/indoors/scene_00021/scan_00192",
+          "diode/outdoor/scene_00022/scan_00194",
+          "diode/outdoor/scene_00023/scan_00199"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 20
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": 0.0,
+          "dpt": -0.02
+        },
+        "inner_routing_metrics": {
+          "samples": 616.0,
+          "mean_ordinal_accuracy": 0.9016876728623663,
+          "median_ordinal_accuracy": 0.9277500000000001,
+          "high_error_samples": 87.0,
+          "high_error_rate": 0.14123376623376624,
+          "mean_gain_vs_first_model": 0.004252131189155083,
+          "high_error_reduction_vs_first_model": 7.0,
+          "first_model_failures_recovered": 11.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 303.0,
+          "selection_counts": {
+            "v1": 313.0,
+            "v2": 238.0,
+            "dpt": 65.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.02,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.8999166761919171,
+              "median_ordinal_accuracy": 0.9270625,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.14285714285714285,
+              "mean_gain_vs_first_model": 0.0024811345187057137,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 570.0,
+              "selection_counts": {
+                "v1": 46.0,
+                "v2": 536.0,
+                "dpt": 34.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.897500883089639,
+              "median_ordinal_accuracy": 0.9276562500000001,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.1461038961038961,
+              "mean_gain_vs_first_model": 6.534141642781175e-05,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 604.0,
+              "selection_counts": {
+                "v1": 12.0,
+                "v2": 586.0,
+                "dpt": 18.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9001862576650997,
+              "median_ordinal_accuracy": 0.9279375000000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.002750715991888292,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 271.0,
+              "selection_counts": {
+                "v1": 345.0,
+                "v2": 241.0,
+                "dpt": 30.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.9016876728623663,
+              "median_ordinal_accuracy": 0.9277500000000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.004252131189155083,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 303.0,
+              "selection_counts": {
+                "v1": 313.0,
+                "v2": 238.0,
+                "dpt": 65.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.8991245640961326,
+              "median_ordinal_accuracy": 0.9276562500000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.0016890224229213174,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 598.0,
+              "selection_counts": {
+                "v1": 18.0,
+                "v2": 557.0,
+                "dpt": 41.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.8992420559792494,
+              "median_ordinal_accuracy": 0.9274375,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.14285714285714285,
+              "mean_gain_vs_first_model": 0.001806514306038202,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 595.0,
+              "selection_counts": {
+                "v1": 21.0,
+                "v2": 554.0,
+                "dpt": 41.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.900493679355873,
+              "median_ordinal_accuracy": 0.9276562500000001,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.00305813768266158,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 313.0,
+              "selection_counts": {
+                "v1": 303.0,
+                "v2": 278.0,
+                "dpt": 35.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 616.0,
+              "mean_ordinal_accuracy": 0.900451471563665,
+              "median_ordinal_accuracy": 0.92734375,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.14123376623376624,
+              "mean_gain_vs_first_model": 0.0030159298904537868,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 482.0,
+              "selection_counts": {
+                "v1": 134.0,
+                "v2": 450.0,
+                "dpt": 32.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 2,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00185",
+          "diode/indoors/scene_00021/scan_00190",
+          "diode/outdoor/scene_00024/scan_00201",
+          "diode/outdoor/scene_00024/scan_00202"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": -0.04,
+          "dpt": -0.01
+        },
+        "inner_routing_metrics": {
+          "samples": 637.0,
+          "mean_ordinal_accuracy": 0.9092780174803409,
+          "median_ordinal_accuracy": 0.9369375,
+          "high_error_samples": 83.0,
+          "high_error_rate": 0.130298273155416,
+          "mean_gain_vs_first_model": 0.00355671114599686,
+          "high_error_reduction_vs_first_model": 11.0,
+          "first_model_failures_recovered": 11.0,
+          "new_failures_vs_first_model": 0.0,
+          "switches_from_first_model": 112.0,
+          "selection_counts": {
+            "v1": 525.0,
+            "v2": 9.0,
+            "dpt": 103.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9092780174803409,
+              "median_ordinal_accuracy": 0.9369375,
+              "high_error_samples": 83.0,
+              "high_error_rate": 0.130298273155416,
+              "mean_gain_vs_first_model": 0.00355671114599686,
+              "high_error_reduction_vs_first_model": 11.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 0.0,
+              "switches_from_first_model": 112.0,
+              "selection_counts": {
+                "v1": 525.0,
+                "v2": 9.0,
+                "dpt": 103.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9089050779199013,
+              "median_ordinal_accuracy": 0.9369375,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.13657770800627944,
+              "mean_gain_vs_first_model": 0.0031837715855573,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 1.0,
+              "switches_from_first_model": 129.0,
+              "selection_counts": {
+                "v1": 508.0,
+                "v2": 74.0,
+                "dpt": 55.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9081465444747183,
+              "median_ordinal_accuracy": 0.935,
+              "high_error_samples": 86.0,
+              "high_error_rate": 0.13500784929356358,
+              "mean_gain_vs_first_model": 0.0024252381403743525,
+              "high_error_reduction_vs_first_model": 8.0,
+              "first_model_failures_recovered": 14.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 632.0,
+              "selection_counts": {
+                "v1": 5.0,
+                "v2": 459.0,
+                "dpt": 173.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.907187464491992,
+              "median_ordinal_accuracy": 0.9364375,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.13657770800627944,
+              "mean_gain_vs_first_model": 0.0014661581576478038,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 631.0,
+              "selection_counts": {
+                "v1": 6.0,
+                "v2": 616.0,
+                "dpt": 15.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9079425665328082,
+              "median_ordinal_accuracy": 0.9355625,
+              "high_error_samples": 87.0,
+              "high_error_rate": 0.13657770800627944,
+              "mean_gain_vs_first_model": 0.0022212601984641298,
+              "high_error_reduction_vs_first_model": 7.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 627.0,
+              "selection_counts": {
+                "v1": 10.0,
+                "v2": 584.0,
+                "dpt": 43.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9080930767368898,
+              "median_ordinal_accuracy": 0.9364375,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.13814756671899528,
+              "mean_gain_vs_first_model": 0.002371770402545763,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 629.0,
+              "selection_counts": {
+                "v1": 8.0,
+                "v2": 592.0,
+                "dpt": 37.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9077696858420703,
+              "median_ordinal_accuracy": 0.936875,
+              "high_error_samples": 86.0,
+              "high_error_rate": 0.13500784929356358,
+              "mean_gain_vs_first_model": 0.0020483795077262975,
+              "high_error_reduction_vs_first_model": 8.0,
+              "first_model_failures_recovered": 13.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 626.0,
+              "selection_counts": {
+                "v1": 11.0,
+                "v2": 590.0,
+                "dpt": 36.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 637.0,
+              "mean_ordinal_accuracy": 0.9077739947173895,
+              "median_ordinal_accuracy": 0.936125,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.13814756671899528,
+              "mean_gain_vs_first_model": 0.002052688383045525,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 9.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 188.0,
+              "selection_counts": {
+                "v1": 449.0,
+                "v2": 9.0,
+                "dpt": 179.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 3,
+        "test_groups": [
+          "diode/indoors/scene_00020/scan_00184",
+          "diode/indoors/scene_00020/scan_00187",
+          "diode/outdoor/scene_00022/scan_00195",
+          "diode/outdoor/scene_00022/scan_00197"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": 0.01,
+          "dpt": -0.01
+        },
+        "inner_routing_metrics": {
+          "samples": 598.0,
+          "mean_ordinal_accuracy": 0.9010038482886996,
+          "median_ordinal_accuracy": 0.9348125,
+          "high_error_samples": 92.0,
+          "high_error_rate": 0.15384615384615385,
+          "mean_gain_vs_first_model": 0.0034601802884941983,
+          "high_error_reduction_vs_first_model": 4.0,
+          "first_model_failures_recovered": 8.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 497.0,
+          "selection_counts": {
+            "v1": 101.0,
+            "v2": 429.0,
+            "dpt": 68.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.01,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9010038482886996,
+              "median_ordinal_accuracy": 0.9348125,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15384615384615385,
+              "mean_gain_vs_first_model": 0.0034601802884941983,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 497.0,
+              "selection_counts": {
+                "v1": 101.0,
+                "v2": 429.0,
+                "dpt": 68.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.8997537437736494,
+              "median_ordinal_accuracy": 0.9350937500000001,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15719063545150502,
+              "mean_gain_vs_first_model": 0.0022100757734440316,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 589.0,
+              "selection_counts": {
+                "v1": 9.0,
+                "v2": 547.0,
+                "dpt": 42.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9004226424072596,
+              "median_ordinal_accuracy": 0.93475,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15384615384615385,
+              "mean_gain_vs_first_model": 0.002878974407054285,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 12.0,
+              "new_failures_vs_first_model": 8.0,
+              "switches_from_first_model": 593.0,
+              "selection_counts": {
+                "v1": 5.0,
+                "v2": 400.0,
+                "dpt": 193.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9004789760192998,
+              "median_ordinal_accuracy": 0.9341875,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.15551839464882944,
+              "mean_gain_vs_first_model": 0.0029353080190944202,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 8.0,
+              "switches_from_first_model": 590.0,
+              "selection_counts": {
+                "v1": 8.0,
+                "v2": 413.0,
+                "dpt": 177.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.04
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.8988886750159553,
+              "median_ordinal_accuracy": 0.93246875,
+              "high_error_samples": 92.0,
+              "high_error_rate": 0.15384615384615385,
+              "mean_gain_vs_first_model": 0.0013450070157499372,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 7.0,
+              "switches_from_first_model": 586.0,
+              "selection_counts": {
+                "v1": 12.0,
+                "v2": 378.0,
+                "dpt": 208.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.02,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9000509845763248,
+              "median_ordinal_accuracy": 0.9348125,
+              "high_error_samples": 95.0,
+              "high_error_rate": 0.1588628762541806,
+              "mean_gain_vs_first_model": 0.0025073165761196176,
+              "high_error_reduction_vs_first_model": 1.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 543.0,
+              "selection_counts": {
+                "v1": 55.0,
+                "v2": 458.0,
+                "dpt": 85.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.01,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.9007438143212755,
+              "median_ordinal_accuracy": 0.9336875,
+              "high_error_samples": 93.0,
+              "high_error_rate": 0.15551839464882944,
+              "mean_gain_vs_first_model": 0.0032001463210702334,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 5.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 139.0,
+              "selection_counts": {
+                "v1": 459.0,
+                "v2": 83.0,
+                "dpt": 56.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.02,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 598.0,
+              "mean_ordinal_accuracy": 0.900549210133012,
+              "median_ordinal_accuracy": 0.93440625,
+              "high_error_samples": 94.0,
+              "high_error_rate": 0.15719063545150502,
+              "mean_gain_vs_first_model": 0.0030055421328067933,
+              "high_error_reduction_vs_first_model": 2.0,
+              "first_model_failures_recovered": 8.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 544.0,
+              "selection_counts": {
+                "v1": 54.0,
+                "v2": 475.0,
+                "dpt": 69.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outer_fold": 4,
+        "test_groups": [
+          "diode/indoors/scene_00021/scan_00188",
+          "diode/indoors/scene_00021/scan_00189",
+          "diode/outdoor/scene_00022/scan_00193",
+          "diode/outdoor/scene_00023/scan_00200"
+        ],
+        "selected_parameters": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 10
+        },
+        "selected_biases": {
+          "v1": 0.0,
+          "v2": 0.0,
+          "dpt": 0.0
+        },
+        "inner_routing_metrics": {
+          "samples": 633.0,
+          "mean_ordinal_accuracy": 0.9035780602450765,
+          "median_ordinal_accuracy": 0.93275,
+          "high_error_samples": 88.0,
+          "high_error_rate": 0.13902053712480253,
+          "mean_gain_vs_first_model": 0.0021636058451816723,
+          "high_error_reduction_vs_first_model": 6.0,
+          "first_model_failures_recovered": 10.0,
+          "new_failures_vs_first_model": 4.0,
+          "switches_from_first_model": 368.0,
+          "selection_counts": {
+            "v1": 265.0,
+            "v2": 205.0,
+            "dpt": 163.0
+          }
+        },
+        "candidate_results": [
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9035780602450765,
+              "median_ordinal_accuracy": 0.93275,
+              "high_error_samples": 88.0,
+              "high_error_rate": 0.13902053712480253,
+              "mean_gain_vs_first_model": 0.0021636058451816723,
+              "high_error_reduction_vs_first_model": 6.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 4.0,
+              "switches_from_first_model": 368.0,
+              "selection_counts": {
+                "v1": 265.0,
+                "v2": 205.0,
+                "dpt": 163.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": 0.0
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.903954146343023,
+              "median_ordinal_accuracy": 0.931875,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.1406003159557662,
+              "mean_gain_vs_first_model": 0.0025396919431279613,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 5.0,
+              "switches_from_first_model": 202.0,
+              "selection_counts": {
+                "v1": 431.0,
+                "v2": 4.0,
+                "dpt": 198.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.04
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9021631708295947,
+              "median_ordinal_accuracy": 0.9346875,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.1406003159557662,
+              "mean_gain_vs_first_model": 0.0007487164296998396,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 617.0,
+              "selection_counts": {
+                "v1": 16.0,
+                "v2": 598.0,
+                "dpt": 19.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 7,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.02,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.904591192156609,
+              "median_ordinal_accuracy": 0.93275,
+              "high_error_samples": 89.0,
+              "high_error_rate": 0.1406003159557662,
+              "mean_gain_vs_first_model": 0.003176737756714058,
+              "high_error_reduction_vs_first_model": 5.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 2.0,
+              "switches_from_first_model": 121.0,
+              "selection_counts": {
+                "v1": 512.0,
+                "v2": 42.0,
+                "dpt": 79.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.0,
+              "dpt": 0.01
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9031723532940497,
+              "median_ordinal_accuracy": 0.93125,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.14218009478672985,
+              "mean_gain_vs_first_model": 0.0017578988941548157,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 6.0,
+              "switches_from_first_model": 467.0,
+              "selection_counts": {
+                "v1": 166.0,
+                "v2": 162.0,
+                "dpt": 305.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": 0.01
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9041946698547116,
+              "median_ordinal_accuracy": 0.93425,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.14218009478672985,
+              "mean_gain_vs_first_model": 0.0027802154548166353,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 11.0,
+              "new_failures_vs_first_model": 7.0,
+              "switches_from_first_model": 622.0,
+              "selection_counts": {
+                "v1": 11.0,
+                "v2": 553.0,
+                "dpt": 69.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 10
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": 0.04,
+              "dpt": -0.02
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9038558072954699,
+              "median_ordinal_accuracy": 0.934375,
+              "high_error_samples": 91.0,
+              "high_error_rate": 0.14375987361769352,
+              "mean_gain_vs_first_model": 0.0024413528955749284,
+              "high_error_reduction_vs_first_model": 3.0,
+              "first_model_failures_recovered": 10.0,
+              "new_failures_vs_first_model": 7.0,
+              "switches_from_first_model": 616.0,
+              "selection_counts": {
+                "v1": 17.0,
+                "v2": 579.0,
+                "dpt": 37.0
+              }
+            }
+          },
+          {
+            "parameters": {
+              "learning_rate": 0.05,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 10.0,
+              "min_samples_leaf": 20
+            },
+            "biases": {
+              "v1": 0.0,
+              "v2": -0.04,
+              "dpt": -0.01
+            },
+            "routing_metrics": {
+              "samples": 633.0,
+              "mean_ordinal_accuracy": 0.9049547387600845,
+              "median_ordinal_accuracy": 0.932875,
+              "high_error_samples": 90.0,
+              "high_error_rate": 0.14218009478672985,
+              "mean_gain_vs_first_model": 0.003540284360189572,
+              "high_error_reduction_vs_first_model": 4.0,
+              "first_model_failures_recovered": 7.0,
+              "new_failures_vs_first_model": 3.0,
+              "switches_from_first_model": 131.0,
+              "selection_counts": {
+                "v1": 502.0,
+                "v2": 12.0,
+                "dpt": 119.0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

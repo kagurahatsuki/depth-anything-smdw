@@ -34,3 +34,9 @@ report/*.out
 !results/v6_all_r95/
 results/v6_all_r95/*
 !results/v6_all_r95/v6_ablation_summary.json
+results/v7_*/
+!results/v7_*/
+results/v7_*/*
+!results/v7_*/*summary.json
+!results/v7_integrity_audit.json
+!results/v7_experiment_registry.json

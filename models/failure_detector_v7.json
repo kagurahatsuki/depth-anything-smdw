@@ -1,0 +1,1013 @@
+{
+  "version": 7,
+  "family": "extra_trees",
+  "feature_variant": "all_tta_v2_dpt",
+  "score_calibration": "each_validation_score_is_normalized_by_its_fitted_models_training_scores",
+  "candidate_models": {
+    "v1": {
+      "model_id": "LiheYoung/depth-anything-small-hf",
+      "revision": "25216a913fa218ccb7d58cce818d52b728b6c1f6"
+    },
+    "v2": {
+      "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+      "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99"
+    },
+    "dpt": {
+      "model_id": "Intel/dpt-hybrid-midas",
+      "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+    }
+  },
+  "selected_parameters": {
+    "max_features": 0.5,
+    "min_samples_leaf": 2,
+    "max_depth": 10
+  },
+  "python_version": "3.12.13",
+  "sklearn_version": "1.7.2",
+  "validation_scope": "development_only_no_independent_final_test",
+  "architecture": "tta_cross_version_dpt_disagreement_with_nonlinear_head",
+  "model_artifact": "models/failure_detector_v7.joblib",
+  "feature_spec": {
+    "feature_count": 98,
+    "features": [
+      "feature_blur_consistency_nmae",
+      "feature_blur_consistency_spearman",
+      "feature_blur_local_rank_mean",
+      "feature_blur_local_rank_min",
+      "feature_blur_local_rank_p10",
+      "feature_blur_residual_mean",
+      "feature_blur_residual_p50",
+      "feature_blur_residual_p90",
+      "feature_blur_residual_p95",
+      "feature_blur_residual_p99",
+      "feature_blur_residual_top05_mean",
+      "feature_blur_tile_mean_max",
+      "feature_blur_tile_mean_p90",
+      "feature_blur_tile_mean_std",
+      "feature_dpt_consistency_nmae",
+      "feature_dpt_consistency_spearman",
+      "feature_dpt_local_rank_mean",
+      "feature_dpt_local_rank_min",
+      "feature_dpt_local_rank_p10",
+      "feature_dpt_residual_mean",
+      "feature_dpt_residual_p50",
+      "feature_dpt_residual_p90",
+      "feature_dpt_residual_p95",
+      "feature_dpt_residual_p99",
+      "feature_dpt_residual_top05_mean",
+      "feature_dpt_tile_mean_max",
+      "feature_dpt_tile_mean_p90",
+      "feature_dpt_tile_mean_std",
+      "feature_flip_consistency_nmae",
+      "feature_flip_consistency_spearman",
+      "feature_flip_local_rank_mean",
+      "feature_flip_local_rank_min",
+      "feature_flip_local_rank_p10",
+      "feature_flip_residual_mean",
+      "feature_flip_residual_p50",
+      "feature_flip_residual_p90",
+      "feature_flip_residual_p95",
+      "feature_flip_residual_p99",
+      "feature_flip_residual_top05_mean",
+      "feature_flip_tile_mean_max",
+      "feature_flip_tile_mean_p90",
+      "feature_flip_tile_mean_std",
+      "feature_gamma_consistency_nmae",
+      "feature_gamma_consistency_spearman",
+      "feature_gamma_local_rank_mean",
+      "feature_gamma_local_rank_min",
+      "feature_gamma_local_rank_p10",
+      "feature_gamma_residual_mean",
+      "feature_gamma_residual_p50",
+      "feature_gamma_residual_p90",
+      "feature_gamma_residual_p95",
+      "feature_gamma_residual_p99",
+      "feature_gamma_residual_top05_mean",
+      "feature_gamma_tile_mean_max",
+      "feature_gamma_tile_mean_p90",
+      "feature_gamma_tile_mean_std",
+      "feature_resample_consistency_nmae",
+      "feature_resample_consistency_spearman",
+      "feature_resample_local_rank_mean",
+      "feature_resample_local_rank_min",
+      "feature_resample_local_rank_p10",
+      "feature_resample_residual_mean",
+      "feature_resample_residual_p50",
+      "feature_resample_residual_p90",
+      "feature_resample_residual_p95",
+      "feature_resample_residual_p99",
+      "feature_resample_residual_top05_mean",
+      "feature_resample_tile_mean_max",
+      "feature_resample_tile_mean_p90",
+      "feature_resample_tile_mean_std",
+      "feature_structure_brightness_mean",
+      "feature_structure_brightness_std",
+      "feature_structure_depth_gradient_p90",
+      "feature_structure_depth_gradient_p99",
+      "feature_structure_edge_mismatch_mean",
+      "feature_structure_edge_mismatch_p95",
+      "feature_structure_edge_tile_mean_max",
+      "feature_structure_edge_tile_mean_p90",
+      "feature_structure_edge_tile_mean_std",
+      "feature_structure_laplacian_variance",
+      "feature_structure_missing_depth_edge_ratio",
+      "feature_structure_rgb_depth_edge_correlation",
+      "feature_structure_rgb_edge_density",
+      "feature_structure_saturation_mean",
+      "feature_v2_consistency_nmae",
+      "feature_v2_consistency_spearman",
+      "feature_v2_local_rank_mean",
+      "feature_v2_local_rank_min",
+      "feature_v2_local_rank_p10",
+      "feature_v2_residual_mean",
+      "feature_v2_residual_p50",
+      "feature_v2_residual_p90",
+      "feature_v2_residual_p95",
+      "feature_v2_residual_p99",
+      "feature_v2_residual_top05_mean",
+      "feature_v2_tile_mean_max",
+      "feature_v2_tile_mean_p90",
+      "feature_v2_tile_mean_std"
+    ]
+  },
+  "training": {
+    "dataset": "DIODE full development validation set",
+    "samples": 771,
+    "strict_groups": 20,
+    "ordinal_error_threshold": 0.8,
+    "target_oof_recall": 0.95,
+    "selected_parameters": {
+      "max_features": 0.5,
+      "min_samples_leaf": 2,
+      "max_depth": 10
+    },
+    "candidate_results": [
+      {
+        "parameters": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 2,
+          "max_depth": null
+        },
+        "average_precision": 0.8486974177853769,
+        "roc_auc": 0.9514820775040881,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 5,
+          "max_depth": null
+        },
+        "average_precision": 0.8231332913532812,
+        "roc_auc": 0.946193578529343,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 10,
+          "max_depth": null
+        },
+        "average_precision": 0.8167934980103847,
+        "roc_auc": 0.9443766709061178,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 2,
+          "max_depth": null
+        },
+        "average_precision": 0.8518058014623245,
+        "roc_auc": 0.9478547512134348,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 5,
+          "max_depth": null
+        },
+        "average_precision": 0.8408200371698368,
+        "roc_auc": 0.9491006307265035,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 10,
+          "max_depth": null
+        },
+        "average_precision": 0.8283591575053957,
+        "roc_auc": 0.9466348275235549,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 2,
+          "max_depth": 10
+        },
+        "average_precision": 0.8545107348865678,
+        "roc_auc": 0.9489448957873698,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 5,
+          "max_depth": 10
+        },
+        "average_precision": 0.8420249288195121,
+        "roc_auc": 0.948224621693877,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      },
+      {
+        "parameters": {
+          "max_features": 0.5,
+          "min_samples_leaf": 10,
+          "max_depth": 10
+        },
+        "average_precision": 0.8247157518327877,
+        "roc_auc": 0.947361590572845,
+        "folds": [
+          {
+            "fold": 0,
+            "validation_groups": [
+              "diode/indoors/scene_00019/scan_00183",
+              "diode/indoors/scene_00021/scan_00191",
+              "diode/outdoor/scene_00022/scan_00196",
+              "diode/outdoor/scene_00023/scan_00198"
+            ],
+            "train_samples": 600,
+            "validation_samples": 171
+          },
+          {
+            "fold": 1,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00186",
+              "diode/indoors/scene_00021/scan_00192",
+              "diode/outdoor/scene_00022/scan_00194",
+              "diode/outdoor/scene_00023/scan_00199"
+            ],
+            "train_samples": 616,
+            "validation_samples": 155
+          },
+          {
+            "fold": 2,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00185",
+              "diode/indoors/scene_00021/scan_00190",
+              "diode/outdoor/scene_00024/scan_00201",
+              "diode/outdoor/scene_00024/scan_00202"
+            ],
+            "train_samples": 637,
+            "validation_samples": 134
+          },
+          {
+            "fold": 3,
+            "validation_groups": [
+              "diode/indoors/scene_00020/scan_00184",
+              "diode/indoors/scene_00020/scan_00187",
+              "diode/outdoor/scene_00022/scan_00195",
+              "diode/outdoor/scene_00022/scan_00197"
+            ],
+            "train_samples": 598,
+            "validation_samples": 173
+          },
+          {
+            "fold": 4,
+            "validation_groups": [
+              "diode/indoors/scene_00021/scan_00188",
+              "diode/indoors/scene_00021/scan_00189",
+              "diode/outdoor/scene_00022/scan_00193",
+              "diode/outdoor/scene_00023/scan_00200"
+            ],
+            "train_samples": 633,
+            "validation_samples": 138
+          }
+        ]
+      }
+    ],
+    "oof_threshold": 0.4475238829947068,
+    "oof_threshold_selection": {
+      "precision": 0.437984496124031,
+      "recall": 0.9576271186440678,
+      "f1": 0.601063829787234,
+      "accuracy": 0.8054474708171206
+    },
+    "oof_metrics": {
+      "samples": 771.0,
+      "positive_samples": 118.0,
+      "true_positive": 113.0,
+      "false_positive": 145.0,
+      "false_negative": 5.0,
+      "true_negative": 508.0,
+      "precision": 0.437984496124031,
+      "recall": 0.9576271186440678,
+      "f1": 0.601063829787234,
+      "false_positive_rate": 0.222052067381317,
+      "accuracy": 0.8054474708171206
+    },
+    "score_mean": 0.17276738543341918,
+    "score_scale": 0.3432501408034589
+  },
+  "validation": {
+    "protocol": "development_only_nested_group_cross_validation",
+    "independent_final_test": false,
+    "nested_result": {
+      "protocol": "nested_group_cross_validation",
+      "score_calibration": "each_validation_score_is_normalized_by_its_fitted_models_training_scores",
+      "family": "extra_trees",
+      "feature_count": 98,
+      "features": [
+        "feature_blur_consistency_nmae",
+        "feature_blur_consistency_spearman",
+        "feature_blur_local_rank_mean",
+        "feature_blur_local_rank_min",
+        "feature_blur_local_rank_p10",
+        "feature_blur_residual_mean",
+        "feature_blur_residual_p50",
+        "feature_blur_residual_p90",
+        "feature_blur_residual_p95",
+        "feature_blur_residual_p99",
+        "feature_blur_residual_top05_mean",
+        "feature_blur_tile_mean_max",
+        "feature_blur_tile_mean_p90",
+        "feature_blur_tile_mean_std",
+        "feature_dpt_consistency_nmae",
+        "feature_dpt_consistency_spearman",
+        "feature_dpt_local_rank_mean",
+        "feature_dpt_local_rank_min",
+        "feature_dpt_local_rank_p10",
+        "feature_dpt_residual_mean",
+        "feature_dpt_residual_p50",
+        "feature_dpt_residual_p90",
+        "feature_dpt_residual_p95",
+        "feature_dpt_residual_p99",
+        "feature_dpt_residual_top05_mean",
+        "feature_dpt_tile_mean_max",
+        "feature_dpt_tile_mean_p90",
+        "feature_dpt_tile_mean_std",
+        "feature_flip_consistency_nmae",
+        "feature_flip_consistency_spearman",
+        "feature_flip_local_rank_mean",
+        "feature_flip_local_rank_min",
+        "feature_flip_local_rank_p10",
+        "feature_flip_residual_mean",
+        "feature_flip_residual_p50",
+        "feature_flip_residual_p90",
+        "feature_flip_residual_p95",
+        "feature_flip_residual_p99",
+        "feature_flip_residual_top05_mean",
+        "feature_flip_tile_mean_max",
+        "feature_flip_tile_mean_p90",
+        "feature_flip_tile_mean_std",
+        "feature_gamma_consistency_nmae",
+        "feature_gamma_consistency_spearman",
+        "feature_gamma_local_rank_mean",
+        "feature_gamma_local_rank_min",
+        "feature_gamma_local_rank_p10",
+        "feature_gamma_residual_mean",
+        "feature_gamma_residual_p50",
+        "feature_gamma_residual_p90",
+        "feature_gamma_residual_p95",
+        "feature_gamma_residual_p99",
+        "feature_gamma_residual_top05_mean",
+        "feature_gamma_tile_mean_max",
+        "feature_gamma_tile_mean_p90",
+        "feature_gamma_tile_mean_std",
+        "feature_resample_consistency_nmae",
+        "feature_resample_consistency_spearman",
+        "feature_resample_local_rank_mean",
+        "feature_resample_local_rank_min",
+        "feature_resample_local_rank_p10",
+        "feature_resample_residual_mean",
+        "feature_resample_residual_p50",
+        "feature_resample_residual_p90",
+        "feature_resample_residual_p95",
+        "feature_resample_residual_p99",
+        "feature_resample_residual_top05_mean",
+        "feature_resample_tile_mean_max",
+        "feature_resample_tile_mean_p90",
+        "feature_resample_tile_mean_std",
+        "feature_structure_brightness_mean",
+        "feature_structure_brightness_std",
+        "feature_structure_depth_gradient_p90",
+        "feature_structure_depth_gradient_p99",
+        "feature_structure_edge_mismatch_mean",
+        "feature_structure_edge_mismatch_p95",
+        "feature_structure_edge_tile_mean_max",
+        "feature_structure_edge_tile_mean_p90",
+        "feature_structure_edge_tile_mean_std",
+        "feature_structure_laplacian_variance",
+        "feature_structure_missing_depth_edge_ratio",
+        "feature_structure_rgb_depth_edge_correlation",
+        "feature_structure_rgb_edge_density",
+        "feature_structure_saturation_mean",
+        "feature_v2_consistency_nmae",
+        "feature_v2_consistency_spearman",
+        "feature_v2_local_rank_mean",
+        "feature_v2_local_rank_min",
+        "feature_v2_local_rank_p10",
+        "feature_v2_residual_mean",
+        "feature_v2_residual_p50",
+        "feature_v2_residual_p90",
+        "feature_v2_residual_p95",
+        "feature_v2_residual_p99",
+        "feature_v2_residual_top05_mean",
+        "feature_v2_tile_mean_max",
+        "feature_v2_tile_mean_p90",
+        "feature_v2_tile_mean_std"
+      ],
+      "outer_splits": 5,
+      "inner_splits": 4,
+      "target_inner_recall": 0.95,
+      "minimum_inner_group_recall": null,
+      "combined": {
+        "thresholded": {
+          "samples": 771.0,
+          "positive_samples": 118.0,
+          "true_positive": 113.0,
+          "false_positive": 154.0,
+          "false_negative": 5.0,
+          "true_negative": 499.0,
+          "precision": 0.4232209737827715,
+          "recall": 0.9576271186440678,
+          "f1": 0.5870129870129869,
+          "false_positive_rate": 0.23583460949464014,
+          "accuracy": 0.7937743190661478
+        },
+        "roc_auc": 0.9512095413606042,
+        "average_precision": 0.8588064809902106,
+        "risk_error_spearman": 0.6077212225136067,
+        "oracle_fpr_at_recall_90": 0.12557427258805512,
+        "oracle_fpr_at_recall_95": 0.21745788667687596
+      },
+      "per_outer_fold": {
+        "0": {
+          "thresholded": {
+            "samples": 171.0,
+            "positive_samples": 24.0,
+            "true_positive": 24.0,
+            "false_positive": 41.0,
+            "false_negative": 0.0,
+            "true_negative": 106.0,
+            "precision": 0.36923076923076925,
+            "recall": 1.0,
+            "f1": 0.5393258426966292,
+            "false_positive_rate": 0.2789115646258503,
+            "accuracy": 0.7602339181286549
+          },
+          "roc_auc": 0.9821428571428571,
+          "average_precision": 0.9408883834613494,
+          "risk_error_spearman": 0.6616800470117613,
+          "oracle_fpr_at_recall_90": 0.006802721088435374,
+          "oracle_fpr_at_recall_95": 0.1360544217687075
+        },
+        "1": {
+          "thresholded": {
+            "samples": 155.0,
+            "positive_samples": 24.0,
+            "true_positive": 24.0,
+            "false_positive": 33.0,
+            "false_negative": 0.0,
+            "true_negative": 98.0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 0.25190839694656486,
+            "accuracy": 0.7870967741935484
+          },
+          "roc_auc": 0.9793256997455471,
+          "average_precision": 0.914132219078624,
+          "risk_error_spearman": 0.7021283795297409,
+          "oracle_fpr_at_recall_90": 0.061068702290076333,
+          "oracle_fpr_at_recall_95": 0.08396946564885496
+        },
+        "2": {
+          "thresholded": {
+            "samples": 134.0,
+            "positive_samples": 24.0,
+            "true_positive": 23.0,
+            "false_positive": 35.0,
+            "false_negative": 1.0,
+            "true_negative": 75.0,
+            "precision": 0.39655172413793105,
+            "recall": 0.9583333333333334,
+            "f1": 0.5609756097560975,
+            "false_positive_rate": 0.3181818181818182,
+            "accuracy": 0.7313432835820896
+          },
+          "roc_auc": 0.9462121212121212,
+          "average_precision": 0.8248743816036308,
+          "risk_error_spearman": 0.600235913756187,
+          "oracle_fpr_at_recall_90": 0.14545454545454545,
+          "oracle_fpr_at_recall_95": 0.15454545454545454
+        },
+        "3": {
+          "thresholded": {
+            "samples": 173.0,
+            "positive_samples": 22.0,
+            "true_positive": 19.0,
+            "false_positive": 12.0,
+            "false_negative": 3.0,
+            "true_negative": 139.0,
+            "precision": 0.6129032258064516,
+            "recall": 0.8636363636363636,
+            "f1": 0.7169811320754716,
+            "false_positive_rate": 0.07947019867549669,
+            "accuracy": 0.9132947976878613
+          },
+          "roc_auc": 0.9131547260686333,
+          "average_precision": 0.8105815489759892,
+          "risk_error_spearman": 0.5092108935368701,
+          "oracle_fpr_at_recall_90": 0.39072847682119205,
+          "oracle_fpr_at_recall_95": 0.41721854304635764
+        },
+        "4": {
+          "thresholded": {
+            "samples": 138.0,
+            "positive_samples": 24.0,
+            "true_positive": 23.0,
+            "false_positive": 33.0,
+            "false_negative": 1.0,
+            "true_negative": 81.0,
+            "precision": 0.4107142857142857,
+            "recall": 0.9583333333333334,
+            "f1": 0.575,
+            "false_positive_rate": 0.2894736842105263,
+            "accuracy": 0.7536231884057971
+          },
+          "roc_auc": 0.9491959064327485,
+          "average_precision": 0.8873702070610398,
+          "risk_error_spearman": 0.6848272926146964,
+          "oracle_fpr_at_recall_90": 0.14912280701754385,
+          "oracle_fpr_at_recall_95": 0.2631578947368421
+        }
+      },
+      "thresholded": {
+        "samples": 771.0,
+        "positive_samples": 118.0,
+        "true_positive": 113.0,
+        "false_positive": 154.0,
+        "false_negative": 5.0,
+        "true_negative": 499.0,
+        "precision": 0.4232209737827715,
+        "recall": 0.9576271186440678,
+        "f1": 0.5870129870129869,
+        "false_positive_rate": 0.23583460949464014,
+        "accuracy": 0.7937743190661478
+      }
+    },
+    "limitation": "All samples belong to development data. A new scene-level test set is required before claiming final generalization performance."
+  }
+}
