@@ -45,11 +45,16 @@ results/       Selected summaries, registries, and integrity audits
 scripts/       Dataset, feature, training, evaluation, and audit entry points
 src/           Reusable Python package
 tests/         Unit and regression tests
+THIRD_PARTY.md External datasets, models, and redistribution boundaries
 ```
 
 Raw datasets, foundation-model caches, predictions, and large per-sample CSV files are
 excluded because they can be regenerated. The report and AI usage record are also
 explicitly excluded.
+
+Third-party datasets and foundation models are downloaded from their official sources
+and remain under their respective licenses. This repository does not redistribute
+their files or weights; see `THIRD_PARTY.md`.
 
 ## Versioning
 
