@@ -1,0 +1,18 @@
+version: 6
+git_tag: detector-v6
+role: strict_group_baseline
+train_script: scripts/train_failure_detector_v6.py
+audit_script: scripts/audit_v6_results.py
+model_metadata: models/failure_detector_v6.json
+model_artifact: models/failure_detector_v6_ordinary.json
+primary_summary: results/v6_all_r95/v6_ablation_summary.json
+integrity_audit: results/v6_integrity_audit.json
+validation:
+  scope: development_only
+  samples: 771
+  strict_groups: 20
+metrics:
+  roc_auc: 0.9182651127780518
+  average_precision: 0.6593754178755655
+  recall: 0.9576271186440678
+  false_positive_rate: 0.3169984686064318

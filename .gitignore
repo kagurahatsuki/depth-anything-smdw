@@ -13,13 +13,10 @@ outputs/
 results/*.csv
 results/*.json
 results/v6_*/
-report/report.pdf
-report/preview/
-report/*.aux
-report/*.bbl
-report/*.blg
-report/*.log
-report/*.out
+
+# Submission documents are intentionally maintained outside this repository.
+/report/
+/AI_USAGE_LOG.md
 
 !data/raw/.gitkeep
 !data/processed/.gitkeep
