@@ -24,6 +24,7 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
     gradient = prefixed_columns(frame, "gradient")
     dpt = prefixed_columns(frame, "dpt")
     scene = prefixed_columns(frame, "scene")
+    aggregate = prefixed_columns(frame, "aggregate")
     variants = {
         "all_tta_v2": sorted(structure + tta + v2),
         "v2_only": sorted(structure + v2),
@@ -39,6 +40,10 @@ def feature_variants(frame: pd.DataFrame) -> dict[str, list[str]]:
         variants["all_sources_dpt"] = sorted(structure + tta + v2 + gradient + dpt)
     if dpt and scene:
         variants["all_tta_v2_dpt_scene"] = sorted(structure + tta + v2 + dpt + scene)
+        if aggregate:
+            variants["all_tta_v2_dpt_aggregate_scene"] = sorted(
+                structure + tta + aggregate + v2 + dpt + scene
+            )
     return variants
 
 

@@ -1,0 +1,119 @@
+{
+  "version": 9,
+  "scope": "development_only",
+  "independent_final_test": false,
+  "status": "no_candidate_promoted",
+  "official_detector_version": 8,
+  "frozen_baseline": {
+    "path": "results/v8_scene_pca_quantile/v7_nonlinear_summary.json",
+    "key": "scene_pca_extra_trees/all_tta_v2_dpt_scene",
+    "metrics": {
+      "true_positive": 113,
+      "false_positive": 131,
+      "recall": 0.9576271186440678,
+      "false_positive_rate": 0.2006125574272588,
+      "roc_auc": 0.9569522672411556,
+      "average_precision": 0.8665877269255889
+    }
+  },
+  "promotion_rule": "At least 113 true positives, fewer than 131 false positives, and paired plus strict-group uncertainty supporting improvement over frozen V8.",
+  "trials": [
+    {
+      "path": "results/v9_aggregate_scene/v7_nonlinear_summary.json",
+      "key": "scene_pca_extra_trees/all_tta_v2_dpt_aggregate_scene",
+      "change": "add 42 precomputed aggregate TTA features",
+      "true_positive": 111,
+      "false_positive": 135,
+      "status": "rejected_lower_recall_and_worse_ranking"
+    },
+    {
+      "path": "results/v9_scene_select/v7_nonlinear_summary.json",
+      "key": "scene_select_extra_trees/all_tta_v2_dpt_scene",
+      "change": "fold-fitted supervised scene feature selection at nominal recall 0.95",
+      "true_positive": 111,
+      "false_positive": 114,
+      "status": "rejected_lower_recall"
+    },
+    {
+      "path": "results/v9_scene_select_r960/v7_nonlinear_summary.json",
+      "key": "scene_select_extra_trees/all_tta_v2_dpt_scene",
+      "change": "fold-fitted supervised scene feature selection at nominal recall 0.96",
+      "true_positive": 113,
+      "false_positive": 130,
+      "status": "not_promoted_no_paired_or_group_bootstrap_support"
+    },
+    {
+      "path": "results/v9_scene_select_group_bagged_r960/v7_nonlinear_summary.json",
+      "key": "scene_select_group_bagged_extra_trees/all_tta_v2_dpt_scene",
+      "change": "five strict-group bootstrap heads at nominal recall 0.96",
+      "true_positive": 112,
+      "false_positive": 123,
+      "status": "rejected_lower_recall"
+    },
+    {
+      "path": "results/v9_scene_select_group_bagged_r970/v7_nonlinear_summary.json",
+      "key": "scene_select_group_bagged_extra_trees/all_tta_v2_dpt_scene",
+      "change": "five strict-group bootstrap heads at nominal recall 0.97",
+      "true_positive": 113,
+      "false_positive": 156,
+      "status": "rejected_higher_false_positive_rate"
+    },
+    {
+      "path": "results/v9_scene_hybrid/v7_nonlinear_summary.json",
+      "key": "scene_hybrid_extra_trees/all_tta_v2_dpt_scene",
+      "change": "concatenate fold-fitted PCA and supervised scene dimensions",
+      "true_positive": 111,
+      "false_positive": 106,
+      "status": "rejected_lower_recall"
+    },
+    {
+      "path": "results/v9_scene_hybrid_r960/v7_nonlinear_summary.json",
+      "key": "scene_hybrid_extra_trees/all_tta_v2_dpt_scene",
+      "change": "hybrid scene dimensions at nominal recall 0.96",
+      "true_positive": 113,
+      "false_positive": 139,
+      "status": "rejected_higher_false_positive_rate"
+    },
+    {
+      "path": "results/v9_scene_hybrid_discrete/v7_nonlinear_summary.json",
+      "key": "scene_hybrid_extra_trees/all_tta_v2_dpt_scene",
+      "change": "hybrid scene dimensions with discrete recall constraint",
+      "true_positive": 113,
+      "false_positive": 135,
+      "status": "rejected_higher_false_positive_rate"
+    },
+    {
+      "path": "results/v9_scene_blend/v7_nonlinear_summary.json",
+      "key": "scene_pca_hybrid_blend/all_tta_v2_dpt_scene",
+      "change": "strictly fitted PCA and hybrid score heads",
+      "true_positive": 112,
+      "false_positive": 106,
+      "status": "rejected_lower_recall"
+    },
+    {
+      "path": "results/v9_scene_blend_discrete/v7_nonlinear_summary.json",
+      "key": "scene_pca_hybrid_blend/all_tta_v2_dpt_scene",
+      "change": "strict dual heads with discrete recall constraint",
+      "true_positive": 112,
+      "false_positive": 134,
+      "status": "rejected_lower_recall"
+    }
+  ],
+  "closest_candidate": {
+    "path": "results/v9_scene_select_r960/v7_nonlinear_summary.json",
+    "corrected_v8_false_alarms": 23,
+    "new_v9_false_alarms": 22,
+    "paired_exact_binomial_p": 1.0,
+    "strict_group_fpr_delta_ci95": [
+      -0.030848509321920844,
+      0.025788183015857127
+    ],
+    "conclusion": "The one-false-positive numerical reduction is indistinguishable from paired scene variation."
+  },
+  "excluded_screening": {
+    "method": "outer-score weighted fusion",
+    "reason": "Used outer labels only to decide whether a strict dual-head implementation was worth running; never used as a reported result."
+  },
+  "integrity_audit": "results/v9_integrity_audit.json",
+  "reporting_rule": "Keep V8 as the official detector. V9 may be reported only as negative ablations, never as an improvement."
+}

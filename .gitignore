@@ -46,3 +46,9 @@ results/v8_*/*
 !results/v8_*/*summary.json
 !results/v8_integrity_audit.json
 !results/v8_experiment_registry.json
+results/v9_*/
+!results/v9_*/
+results/v9_*/*
+!results/v9_*/*summary.json
+!results/v9_integrity_audit.json
+!results/v9_experiment_registry.json

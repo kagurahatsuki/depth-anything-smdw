@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
 from sklearn.ensemble import (
@@ -12,6 +13,7 @@ from sklearn.ensemble import (
     HistGradientBoostingClassifier,
     HistGradientBoostingRegressor,
 )
+from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.impute import SimpleImputer
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
@@ -33,6 +35,140 @@ class NonlinearEvaluation:
     samples: pd.DataFrame
     summary: dict[str, object]
     folds: list[dict[str, object]]
+
+
+class GroupBaggedExtraTreesClassifier(ClassifierMixin, BaseEstimator):
+    def __init__(
+        self,
+        *,
+        n_bags: int = 5,
+        n_estimators: int = 120,
+        max_features: str | float = 0.5,
+        min_samples_leaf: int = 2,
+        max_depth: int | None = 10,
+        random_state: int = 0,
+    ) -> None:
+        self.n_bags = n_bags
+        self.n_estimators = n_estimators
+        self.max_features = max_features
+        self.min_samples_leaf = min_samples_leaf
+        self.max_depth = max_depth
+        self.random_state = random_state
+
+    def fit(
+        self,
+        features: np.ndarray,
+        labels: np.ndarray,
+        *,
+        groups: np.ndarray | None = None,
+    ) -> GroupBaggedExtraTreesClassifier:
+        values = np.asarray(features)
+        targets = np.asarray(labels, dtype=bool)
+        if groups is None:
+            raise ValueError("Group-bagged ExtraTrees requires training groups")
+        group_values = np.asarray(groups).astype(str)
+        if len(group_values) != len(values):
+            raise ValueError("Training groups and features have different lengths")
+        unique_groups = np.unique(group_values)
+        if len(unique_groups) < 2:
+            raise ValueError("Group bagging requires at least two training groups")
+        if len(np.unique(targets)) != 2:
+            raise ValueError("Group bagging requires both target classes")
+
+        group_indices = {
+            group: np.flatnonzero(group_values == group) for group in unique_groups
+        }
+        rng = np.random.default_rng(self.random_state)
+        self.estimators_: list[ExtraTreesClassifier] = []
+        self.sampled_groups_: list[list[str]] = []
+        for bag_index in range(self.n_bags):
+            for _ in range(100):
+                sampled_groups = rng.choice(
+                    unique_groups,
+                    size=len(unique_groups),
+                    replace=True,
+                )
+                indices = np.concatenate([group_indices[group] for group in sampled_groups])
+                if len(np.unique(targets[indices])) == 2:
+                    break
+            else:
+                raise RuntimeError("Could not draw a group bootstrap with both classes")
+            estimator = ExtraTreesClassifier(
+                n_estimators=self.n_estimators,
+                max_features=self.max_features,
+                min_samples_leaf=self.min_samples_leaf,
+                max_depth=self.max_depth,
+                class_weight="balanced",
+                random_state=self.random_state + bag_index,
+                n_jobs=1,
+            )
+            estimator.fit(values[indices], targets[indices])
+            self.estimators_.append(estimator)
+            self.sampled_groups_.append(sampled_groups.tolist())
+        self.classes_ = np.asarray([False, True])
+        self.n_features_in_ = values.shape[1]
+        return self
+
+    def predict_proba(self, features: np.ndarray) -> np.ndarray:
+        values = np.asarray(features)
+        probabilities = np.stack(
+            [estimator.predict_proba(values) for estimator in self.estimators_]
+        )
+        return probabilities.mean(axis=0)
+
+    def predict(self, features: np.ndarray) -> np.ndarray:
+        return self.predict_proba(features)[:, 1] >= 0.5
+
+
+class BlendedSceneClassifier(ClassifierMixin, BaseEstimator):
+    def __init__(
+        self,
+        pca_estimator: Pipeline,
+        hybrid_estimator: Pipeline,
+        *,
+        hybrid_weight: float,
+    ) -> None:
+        self.pca_estimator = pca_estimator
+        self.hybrid_estimator = hybrid_estimator
+        self.hybrid_weight = hybrid_weight
+
+    def fit(
+        self,
+        features: pd.DataFrame,
+        labels: np.ndarray,
+    ) -> BlendedSceneClassifier:
+        targets = np.asarray(labels, dtype=bool)
+        self.pca_estimator.fit(features, targets)
+        self.hybrid_estimator.fit(features, targets)
+        pca_raw = raw_estimator_scores(self.pca_estimator, features)
+        hybrid_raw = raw_estimator_scores(self.hybrid_estimator, features)
+        _, self.pca_mean_, self.pca_scale_ = normalize_scores(pca_raw)
+        _, self.hybrid_mean_, self.hybrid_scale_ = normalize_scores(hybrid_raw)
+        self.classes_ = np.asarray([False, True])
+        self.n_features_in_ = features.shape[1]
+        return self
+
+    def predict_proba(self, features: pd.DataFrame) -> np.ndarray:
+        pca_raw = raw_estimator_scores(self.pca_estimator, features)
+        hybrid_raw = raw_estimator_scores(self.hybrid_estimator, features)
+        pca_scores, _, _ = normalize_scores(
+            pca_raw,
+            self.pca_mean_,
+            self.pca_scale_,
+        )
+        hybrid_scores, _, _ = normalize_scores(
+            hybrid_raw,
+            self.hybrid_mean_,
+            self.hybrid_scale_,
+        )
+        scores = (
+            (1.0 - self.hybrid_weight) * pca_scores
+            + self.hybrid_weight * hybrid_scores
+        )
+        return np.column_stack([1.0 - scores, scores])
+
+    def predict(self, features: pd.DataFrame) -> np.ndarray:
+        return self.predict_proba(features)[:, 1] >= 0.5
 
 
 def estimator_candidates(family: str) -> list[dict[str, object]]:
@@ -83,6 +219,58 @@ def estimator_candidates(family: str) -> list[dict[str, object]]:
             }
             for components in (8, 16, 32)
         ]
+    if family == "scene_select_extra_trees":
+        return [
+            {
+                "selected_features": selected_features,
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": 10,
+            }
+            for selected_features in (8, 16, 32, 64)
+        ]
+    if family == "scene_select_group_bagged_extra_trees":
+        return [
+            {
+                "selected_features": selected_features,
+                "n_bags": 5,
+                "n_estimators": 120,
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": 10,
+            }
+            for selected_features in (16, 32, 64)
+        ]
+    if family == "scene_hybrid_extra_trees":
+        return [
+            {
+                "pca_components": pca_components,
+                "selected_features": selected_features,
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": 10,
+            }
+            for pca_components, selected_features in (
+                (8, 16),
+                (8, 32),
+                (16, 32),
+                (32, 64),
+            )
+        ]
+    if family == "scene_pca_hybrid_blend":
+        return [
+            {
+                "pca_components": pca_components,
+                "selected_features": selected_features,
+                "hybrid_weight": hybrid_weight,
+                "n_estimators": 200,
+                "max_features": 0.5,
+                "min_samples_leaf": 2,
+                "max_depth": 10,
+            }
+            for pca_components, selected_features in ((8, 32), (32, 64))
+            for hybrid_weight in (0.5, 0.75)
+        ]
     if family == "scene_pca_rbf_svm":
         return [
             {"pca_components": components, "c": c_value, "gamma": "scale"}
@@ -128,7 +316,7 @@ def build_estimator(
     *,
     random_state: int,
     feature_names: list[str] | None = None,
-) -> Pipeline:
+) -> Pipeline | BlendedSceneClassifier:
     if family == "rbf_svm":
         estimator = SVC(
             C=float(parameters["c"]),
@@ -175,28 +363,118 @@ def build_estimator(
         return Pipeline(
             [("imputer", SimpleImputer(strategy="median")), ("model", estimator)]
         )
-    if family in {"scene_pca_extra_trees", "scene_pca_rbf_svm"}:
+    if family == "scene_pca_hybrid_blend":
+        head_parameters = {
+            "pca_components": parameters["pca_components"],
+            "max_features": parameters["max_features"],
+            "min_samples_leaf": parameters["min_samples_leaf"],
+            "max_depth": parameters["max_depth"],
+            "n_estimators": parameters["n_estimators"],
+        }
+        hybrid_parameters = {
+            **head_parameters,
+            "selected_features": parameters["selected_features"],
+        }
+        pca_estimator = build_estimator(
+            "scene_pca_extra_trees",
+            head_parameters,
+            random_state=random_state,
+            feature_names=feature_names,
+        )
+        hybrid_estimator = build_estimator(
+            "scene_hybrid_extra_trees",
+            hybrid_parameters,
+            random_state=random_state + 1_000_000,
+            feature_names=feature_names,
+        )
+        if not isinstance(pca_estimator, Pipeline) or not isinstance(
+            hybrid_estimator, Pipeline
+        ):
+            raise RuntimeError("Scene blend heads must be sklearn pipelines")
+        return BlendedSceneClassifier(
+            pca_estimator,
+            hybrid_estimator,
+            hybrid_weight=float(parameters["hybrid_weight"]),
+        )
+    if family in {
+        "scene_pca_extra_trees",
+        "scene_pca_rbf_svm",
+        "scene_select_extra_trees",
+        "scene_select_group_bagged_extra_trees",
+        "scene_hybrid_extra_trees",
+    }:
         if feature_names is None:
             raise ValueError(f"{family} requires named input features")
         scene_names = [name for name in feature_names if name.startswith("feature_scene_")]
         base_names = [name for name in feature_names if name not in scene_names]
         if not scene_names or not base_names:
             raise ValueError(f"{family} requires both scene and detector features")
-        components = int(parameters["pca_components"])
-        if components > len(scene_names):
-            raise ValueError("PCA component count exceeds the scene embedding width")
-        preprocessor = ColumnTransformer(
-            [
+        if family == "scene_hybrid_extra_trees":
+            components = int(parameters["pca_components"])
+            selected_features = int(parameters["selected_features"])
+            if components > len(scene_names):
+                raise ValueError("PCA component count exceeds the scene embedding width")
+            if selected_features > len(scene_names):
+                raise ValueError("Selected feature count exceeds the scene embedding width")
+            scene_transformers = [
                 (
-                    "base",
+                    "scene_pca",
                     Pipeline(
                         [
                             ("imputer", SimpleImputer(strategy="median")),
-                            ("scaler", StandardScaler()),
+                            (
+                                "pca",
+                                PCA(
+                                    n_components=components,
+                                    whiten=True,
+                                    random_state=random_state,
+                                ),
+                            ),
                         ]
                     ),
-                    base_names,
+                    scene_names,
                 ),
+                (
+                    "scene_select",
+                    Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            (
+                                "selector",
+                                SelectKBest(score_func=f_classif, k=selected_features),
+                            ),
+                        ]
+                    ),
+                    scene_names,
+                ),
+            ]
+        elif family in {
+            "scene_select_extra_trees",
+            "scene_select_group_bagged_extra_trees",
+        }:
+            selected_features = int(parameters["selected_features"])
+            if selected_features > len(scene_names):
+                raise ValueError("Selected feature count exceeds the scene embedding width")
+            scene_transformers = [
+                (
+                    "scene",
+                    Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            (
+                                "selector",
+                                SelectKBest(score_func=f_classif, k=selected_features),
+                            ),
+                        ]
+                    ),
+                    scene_names,
+                )
+            ]
+        else:
+            components = int(parameters["pca_components"])
+            if components > len(scene_names):
+                raise ValueError("PCA component count exceeds the scene embedding width")
+            scene_transformers = [
                 (
                     "scene",
                     Pipeline(
@@ -213,10 +491,37 @@ def build_estimator(
                         ]
                     ),
                     scene_names,
+                )
+            ]
+        preprocessor = ColumnTransformer(
+            [
+                (
+                    "base",
+                    Pipeline(
+                        [
+                            ("imputer", SimpleImputer(strategy="median")),
+                            ("scaler", StandardScaler()),
+                        ]
+                    ),
+                    base_names,
                 ),
+                *scene_transformers,
             ]
         )
-        if family == "scene_pca_extra_trees":
+        if family == "scene_select_group_bagged_extra_trees":
+            model = GroupBaggedExtraTreesClassifier(
+                n_bags=int(parameters["n_bags"]),
+                n_estimators=int(parameters["n_estimators"]),
+                max_features=parameters["max_features"],
+                min_samples_leaf=int(parameters["min_samples_leaf"]),
+                max_depth=parameters["max_depth"],
+                random_state=random_state,
+            )
+        elif family in {
+            "scene_pca_extra_trees",
+            "scene_select_extra_trees",
+            "scene_hybrid_extra_trees",
+        }:
             model = ExtraTreesClassifier(
                 n_estimators=int(parameters.get("n_estimators", 400)),
                 max_features=parameters["max_features"],
@@ -281,6 +586,21 @@ def build_estimator(
     raise ValueError(f"Unsupported nonlinear family: {family}")
 
 
+def fit_estimator(
+    estimator: Pipeline | BlendedSceneClassifier,
+    features: pd.DataFrame,
+    targets: np.ndarray,
+    groups: np.ndarray,
+) -> Pipeline | BlendedSceneClassifier:
+    if isinstance(estimator, BlendedSceneClassifier):
+        estimator.fit(features, targets)
+    elif isinstance(estimator.named_steps["model"], GroupBaggedExtraTreesClassifier):
+        estimator.fit(features, targets, model__groups=np.asarray(groups))
+    else:
+        estimator.fit(features, targets)
+    return estimator
+
+
 def select_operating_threshold(
     labels: np.ndarray,
     scores: np.ndarray,
@@ -324,7 +644,10 @@ def select_operating_threshold(
     return threshold, selection_metrics, operating_metrics
 
 
-def raw_estimator_scores(estimator: Pipeline, frame: pd.DataFrame) -> np.ndarray:
+def raw_estimator_scores(
+    estimator: Pipeline | BlendedSceneClassifier,
+    frame: pd.DataFrame,
+) -> np.ndarray:
     if hasattr(estimator, "decision_function"):
         return np.asarray(estimator.decision_function(frame), dtype=np.float64)
     if hasattr(estimator, "predict_proba"):
@@ -420,9 +743,11 @@ def nested_nonlinear_evaluation(
                     ),
                     feature_names=feature_names,
                 )
-                estimator.fit(
+                fit_estimator(
+                    estimator,
                     outer_train.loc[~validation, feature_names],
                     train_targets[~validation],
+                    outer_train.loc[~validation, group_column].to_numpy(),
                 )
                 fitting_raw = raw_estimator_scores(
                     estimator,
@@ -505,7 +830,12 @@ def nested_nonlinear_evaluation(
             random_state=random_state + outer_index * 10_000 + candidate_index,
             feature_names=feature_names,
         )
-        estimator.fit(outer_train[feature_names], train_targets)
+        fit_estimator(
+            estimator,
+            outer_train[feature_names],
+            train_targets,
+            outer_train[group_column].to_numpy(),
+        )
         train_raw = raw_estimator_scores(estimator, outer_train[feature_names])
         _, score_mean, score_scale = normalize_scores(train_raw)
         test_raw = raw_estimator_scores(estimator, outer_test[feature_names])

@@ -98,6 +98,106 @@ def test_scene_pca_is_fitted_inside_grouped_evaluation() -> None:
     assert evaluation.summary["feature_count"] == 4
 
 
+def test_scene_selector_is_fitted_inside_grouped_evaluation() -> None:
+    frame = nonlinear_frame()
+    frame["feature_scene_000"] = np.linspace(-1.0, 1.0, len(frame))
+    frame["feature_scene_001"] = np.sin(np.arange(len(frame)))
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second", "feature_scene_000", "feature_scene_001"],
+        family="scene_select_extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "selected_features": 2,
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+                "n_estimators": 10,
+            }
+        ],
+    )
+    assert len(evaluation.samples) == len(frame)
+    assert evaluation.summary["family"] == "scene_select_extra_trees"
+
+
+def test_scene_selector_supports_group_bagged_extra_trees() -> None:
+    frame = nonlinear_frame()
+    frame["feature_scene_000"] = np.linspace(-1.0, 1.0, len(frame))
+    frame["feature_scene_001"] = np.sin(np.arange(len(frame)))
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second", "feature_scene_000", "feature_scene_001"],
+        family="scene_select_group_bagged_extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "selected_features": 2,
+                "n_bags": 3,
+                "n_estimators": 5,
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+            }
+        ],
+    )
+    assert np.isfinite(evaluation.samples["risk_score"]).all()
+    assert evaluation.summary["family"] == "scene_select_group_bagged_extra_trees"
+
+
+def test_scene_hybrid_combines_pca_and_supervised_selection() -> None:
+    frame = nonlinear_frame()
+    frame["feature_scene_000"] = np.linspace(-1.0, 1.0, len(frame))
+    frame["feature_scene_001"] = np.sin(np.arange(len(frame)))
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second", "feature_scene_000", "feature_scene_001"],
+        family="scene_hybrid_extra_trees",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "pca_components": 1,
+                "selected_features": 1,
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+                "n_estimators": 10,
+            }
+        ],
+    )
+    assert np.isfinite(evaluation.samples["risk_score"]).all()
+    assert evaluation.summary["family"] == "scene_hybrid_extra_trees"
+
+
+def test_scene_blend_fits_both_heads_inside_grouped_evaluation() -> None:
+    frame = nonlinear_frame()
+    frame["feature_scene_000"] = np.linspace(-1.0, 1.0, len(frame))
+    frame["feature_scene_001"] = np.sin(np.arange(len(frame)))
+    evaluation = nested_nonlinear_evaluation(
+        frame,
+        ["feature_first", "feature_second", "feature_scene_000", "feature_scene_001"],
+        family="scene_pca_hybrid_blend",
+        outer_splits=3,
+        inner_splits=2,
+        candidates=[
+            {
+                "pca_components": 1,
+                "selected_features": 1,
+                "hybrid_weight": 0.5,
+                "n_estimators": 5,
+                "max_features": 1.0,
+                "min_samples_leaf": 1,
+                "max_depth": 4,
+            }
+        ],
+    )
+    assert np.isfinite(evaluation.samples["risk_score"]).all()
+    assert evaluation.summary["family"] == "scene_pca_hybrid_blend"
+
+
 def test_positive_quantile_threshold_is_recorded() -> None:
     frame = nonlinear_frame()
     evaluation = nested_nonlinear_evaluation(
